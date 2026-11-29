@@ -1,8 +1,23 @@
 == Téléchargement OSM Maroc (Geofabrik)
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 568 ms: Couldn't connect to server
-Traceback (most recent call last):
-  File "/home/runner/work/navifamily-cartes/navifamily-cartes/scripts/zone.py", line 17, in <module>
-    subprocess.run(['bash', H + '/prep.sh', nom, str(W), str(S), str(E), str(N)], check=True, env=env)
-  File "/usr/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['bash', '/home/runner/work/navifamily-cartes/navifamily-cartes/scripts/prep.sh', 'atlas', '-9.9', '29.2', '-3.5', '34.0']' returned non-zero exit status 7.
+== Découpe OSM -9.9,29.2,-3.5,34.0
+== Relief Copernicus GLO-30
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N33_00_W010_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N34_00_W010_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N34_00_W009_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N34_00_W008_00_DEM : mer ?)
+== Zone atlas prête dans work/atlas
+aperçu apercus/atlas/toubkal_doux_z12.png
+aperçu apercus/atlas/imilchil_doux_z12.png
+aperçu apercus/atlas/tafraout_doux_z12.png
+  z8 ok (30 tuiles au total)
+  z9 ok (129 tuiles au total)
+  z10 ok (469 tuiles au total)
+  z11 ok (1723 tuiles au total)
+  z12 ok (6533 tuiles au total)
+  z13 ok (25496 tuiles au total)
+  z14 ok (100832 tuiles au total)
+MBTiles: sortie/navifamily-atlas-doux.mbtiles  1232.4 Mo  100832 tuiles
