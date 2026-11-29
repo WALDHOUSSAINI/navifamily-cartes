@@ -1,0 +1,158 @@
+{
+ "version": 1,
+ "packs": [
+  {
+   "id": "maroc",
+   "titre": "Maroc entier (vue générale)",
+   "type": "base",
+   "ordre": 1,
+   "bbox": [
+    -17.2,
+    20.7,
+    -1.0,
+    35.95
+   ],
+   "zmin": 5,
+   "zmax": 12,
+   "taille": 268976128,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-maroc/navifamily-maroc.mbtiles",
+   "date": "2026-11-29T11:32:38Z"
+  },
+  {
+   "id": "sud-sahara",
+   "titre": "Sud & Sahara : Merzouga, Zagora, M'Hamid, Chegaga, Guelmim, Plage Blanche, Agadir, Laâyoune",
+   "type": "base",
+   "ordre": 2,
+   "bbox": [
+    -14.0,
+    26.9,
+    -3.6,
+    31.6
+   ],
+   "zmin": 8,
+   "zmax": 13,
+   "taille": 335650816,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-sud-sahara/navifamily-sud-sahara.mbtiles",
+   "date": "2026-11-29T11:27:04Z"
+  },
+  {
+   "id": "atlas",
+   "titre": "Atlas : Haut, Moyen et Anti-Atlas",
+   "type": "base",
+   "ordre": 3,
+   "bbox": [
+    -9.9,
+    29.2,
+    -3.5,
+    34.0
+   ],
+   "zmin": 8,
+   "zmax": 13,
+   "taille": 428253184,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-atlas/navifamily-atlas.mbtiles",
+   "date": "2026-11-29T11:28:00Z"
+  },
+  {
+   "id": "d-merzouga-zagora",
+   "titre": "Détail Merzouga · Zagora · M'Hamid · Chegaga",
+   "type": "detail",
+   "ordre": 10,
+   "bbox": [
+    -7.0,
+    29.5,
+    -3.6,
+    31.6
+   ],
+   "zmin": 14,
+   "zmax": 14,
+   "taille": 120250368,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-merzouga-zagora/navifamily-d-merzouga-zagora.mbtiles",
+   "date": "2026-11-29T11:25:43Z"
+  },
+  {
+   "id": "d-agadir-plage-blanche",
+   "titre": "Détail Agadir · Guelmim · Plage Blanche · Aouriora",
+   "type": "detail",
+   "ordre": 11,
+   "bbox": [
+    -11.5,
+    28.0,
+    -8.8,
+    30.6
+   ],
+   "zmin": 14,
+   "zmax": 14,
+   "taille": 94343168,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-agadir-plage-blanche/navifamily-d-agadir-plage-blanche.mbtiles",
+   "date": "2026-11-29T11:23:22Z"
+  },
+  {
+   "id": "d-laayoune",
+   "titre": "Détail Laâyoune · Tarfaya",
+   "type": "detail",
+   "ordre": 12,
+   "bbox": [
+    -14.0,
+    26.9,
+    -11.5,
+    28.3
+   ],
+   "zmin": 14,
+   "zmax": 14,
+   "taille": 18984960,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-laayoune/navifamily-d-laayoune.mbtiles",
+   "date": "2026-11-29T11:20:01Z"
+  },
+  {
+   "id": "d-haut-atlas",
+   "titre": "Détail Haut Atlas · Toubkal · Ouarzazate",
+   "type": "detail",
+   "ordre": 13,
+   "bbox": [
+    -9.0,
+    30.7,
+    -5.0,
+    32.2
+   ],
+   "zmin": 14,
+   "zmax": 14,
+   "taille": 160325632,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-haut-atlas/navifamily-d-haut-atlas.mbtiles",
+   "date": "2026-11-29T11:23:42Z"
+  },
+  {
+   "id": "d-moyen-atlas",
+   "titre": "Détail Moyen Atlas · Ifrane · Imilchil",
+   "type": "detail",
+   "ordre": 14,
+   "bbox": [
+    -6.5,
+    32.0,
+    -3.5,
+    34.0
+   ],
+   "zmin": 14,
+   "zmax": 14,
+   "taille": 144367616,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-moyen-atlas/navifamily-d-moyen-atlas.mbtiles",
+   "date": "2026-11-29T11:24:32Z"
+  },
+  {
+   "id": "d-anti-atlas",
+   "titre": "Détail Anti-Atlas · Tafraout · Tata",
+   "type": "detail",
+   "ordre": 15,
+   "bbox": [
+    -9.9,
+    29.2,
+    -6.5,
+    30.7
+   ],
+   "zmin": 14,
+   "zmax": 14,
+   "taille": 122994688,
+   "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-anti-atlas/navifamily-d-anti-atlas.mbtiles",
+   "date": "2026-11-29T11:23:47Z"
+  }
+ ]
+}
