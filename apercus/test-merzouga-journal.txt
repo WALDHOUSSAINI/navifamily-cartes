@@ -1,0 +1,18 @@
+== Téléchargement OSM Maroc (Geofabrik)
+== Découpe OSM -4.45,30.85,-3.8,31.55
+== Relief Copernicus GLO-30
+== Zone test-merzouga prête dans work/test-merzouga
+aperçu apercus/test-merzouga/ensemble_doux_z10.png
+aperçu apercus/test-merzouga/merzouga_doux_z12.png
+aperçu apercus/test-merzouga/merzouga_couleur_z12.png
+aperçu apercus/test-merzouga/detail_doux_z14.png
+aperçu apercus/test-merzouga/detail_couleur_z14.png
+  z8 ok (2 tuiles au total)
+  z9 ok (6 tuiles au total)
+  z10 ok (15 tuiles au total)
+  z11 ok (45 tuiles au total)
+  z12 ok (125 tuiles au total)
+  z13 ok (445 tuiles au total)
+  z14 ok (1623 tuiles au total)
+  z15 ok (6198 tuiles au total)
+MBTiles: sortie/navifamily-test-merzouga-doux.mbtiles  38.2 Mo  6198 tuiles
