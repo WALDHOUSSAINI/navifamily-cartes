@@ -1,10 +1,242 @@
 {
-  "test-merzouga": {"titre": "Test Merzouga / Erg Chebbi / Rissani", "bbox": [-4.45, 30.85, -3.80, 31.55], "zmin": 8, "zmax": 15,
-    "apercus": [["merzouga", "doux", 12, 31.12, -4.02], ["detail", "doux", 14, 31.10, -4.01]]},
-  "maroc": {"titre": "Maroc entier jusqu'à Laâyoune et au-delà", "bbox": [-17.2, 20.7, -1.0, 35.95], "zmin": 5, "zmax": 12, "dem": 90, "demres": 120,
-    "apercus": [["ensemble", "doux", 6, 29.0, -9.0], ["marrakech", "doux", 11, 31.63, -8.0], ["laayoune", "doux", 11, 27.15, -13.2]]},
-  "sud-sahara": {"titre": "Sud & Sahara détaillé : Merzouga, Zagora, M'Hamid, Chegaga, Guelmim, Plage Blanche, Agadir, Laâyoune", "bbox": [-14.0, 26.9, -3.6, 31.6], "zmin": 8, "zmax": 14, "demres": 30,
-    "apercus": [["mhamid", "doux", 12, 29.82, -5.72], ["chegaga", "doux", 12, 29.86, -6.25], ["plage-blanche", "doux", 12, 28.95, -10.40], ["laayoune", "doux", 12, 27.15, -13.20]]},
-  "atlas": {"titre": "Atlas détaillé : Haut, Moyen et Anti-Atlas", "bbox": [-9.9, 29.2, -3.5, 34.0], "zmin": 8, "zmax": 14, "demres": 30,
-    "apercus": [["toubkal", "doux", 12, 31.06, -7.915], ["imilchil", "doux", 12, 32.15, -5.63], ["tafraout", "doux", 12, 29.72, -8.97]]}
+ "test-merzouga": {
+  "titre": "Test Merzouga / Erg Chebbi / Rissani",
+  "bbox": [
+   -4.45,
+   30.85,
+   -3.8,
+   31.55
+  ],
+  "zmin": 8,
+  "zmax": 15,
+  "apercus": [
+   [
+    "merzouga",
+    "doux",
+    12,
+    31.12,
+    -4.02
+   ],
+   [
+    "detail",
+    "doux",
+    14,
+    31.1,
+    -4.01
+   ]
+  ],
+  "type": "test"
+ },
+ "maroc": {
+  "titre": "Maroc entier (vue générale)",
+  "bbox": [
+   -17.2,
+   20.7,
+   -1.0,
+   35.95
+  ],
+  "zmin": 5,
+  "zmax": 12,
+  "dem": 90,
+  "demres": 120,
+  "apercus": [
+   [
+    "ensemble",
+    "doux",
+    6,
+    29.0,
+    -9.0
+   ],
+   [
+    "marrakech",
+    "doux",
+    11,
+    31.63,
+    -8.0
+   ],
+   [
+    "laayoune",
+    "doux",
+    11,
+    27.15,
+    -13.2
+   ]
+  ],
+  "q": 65,
+  "type": "base",
+  "ordre": 1
+ },
+ "sud-sahara": {
+  "titre": "Sud & Sahara : Merzouga, Zagora, M'Hamid, Chegaga, Guelmim, Plage Blanche, Agadir, Laâyoune",
+  "bbox": [
+   -14.0,
+   26.9,
+   -3.6,
+   31.6
+  ],
+  "zmin": 8,
+  "zmax": 13,
+  "demres": 30,
+  "apercus": [
+   [
+    "mhamid",
+    "doux",
+    12,
+    29.82,
+    -5.72
+   ],
+   [
+    "chegaga",
+    "doux",
+    12,
+    29.86,
+    -6.25
+   ],
+   [
+    "plage-blanche",
+    "doux",
+    12,
+    28.95,
+    -10.4
+   ],
+   [
+    "laayoune",
+    "doux",
+    12,
+    27.15,
+    -13.2
+   ]
+  ],
+  "q": 65,
+  "type": "base",
+  "ordre": 2
+ },
+ "atlas": {
+  "titre": "Atlas : Haut, Moyen et Anti-Atlas",
+  "bbox": [
+   -9.9,
+   29.2,
+   -3.5,
+   34.0
+  ],
+  "zmin": 8,
+  "zmax": 13,
+  "demres": 30,
+  "apercus": [
+   [
+    "toubkal",
+    "doux",
+    12,
+    31.06,
+    -7.915
+   ],
+   [
+    "imilchil",
+    "doux",
+    12,
+    32.15,
+    -5.63
+   ],
+   [
+    "tafraout",
+    "doux",
+    12,
+    29.72,
+    -8.97
+   ]
+  ],
+  "q": 65,
+  "type": "base",
+  "ordre": 3
+ },
+ "d-merzouga-zagora": {
+  "titre": "Détail Merzouga · Zagora · M'Hamid · Chegaga",
+  "bbox": [
+   -7.0,
+   29.5,
+   -3.6,
+   31.6
+  ],
+  "zmin": 14,
+  "zmax": 14,
+  "q": 65,
+  "type": "detail",
+  "ordre": 10,
+  "apercus": []
+ },
+ "d-agadir-plage-blanche": {
+  "titre": "Détail Agadir · Guelmim · Plage Blanche · Aouriora",
+  "bbox": [
+   -11.5,
+   28.0,
+   -8.8,
+   30.6
+  ],
+  "zmin": 14,
+  "zmax": 14,
+  "q": 65,
+  "type": "detail",
+  "ordre": 11,
+  "apercus": []
+ },
+ "d-laayoune": {
+  "titre": "Détail Laâyoune · Tarfaya",
+  "bbox": [
+   -14.0,
+   26.9,
+   -11.5,
+   28.3
+  ],
+  "zmin": 14,
+  "zmax": 14,
+  "q": 65,
+  "type": "detail",
+  "ordre": 12,
+  "apercus": []
+ },
+ "d-haut-atlas": {
+  "titre": "Détail Haut Atlas · Toubkal · Ouarzazate",
+  "bbox": [
+   -9.0,
+   30.7,
+   -5.0,
+   32.2
+  ],
+  "zmin": 14,
+  "zmax": 14,
+  "q": 65,
+  "type": "detail",
+  "ordre": 13,
+  "apercus": []
+ },
+ "d-moyen-atlas": {
+  "titre": "Détail Moyen Atlas · Ifrane · Imilchil",
+  "bbox": [
+   -6.5,
+   32.0,
+   -3.5,
+   34.0
+  ],
+  "zmin": 14,
+  "zmax": 14,
+  "q": 65,
+  "type": "detail",
+  "ordre": 14,
+  "apercus": []
+ },
+ "d-anti-atlas": {
+  "titre": "Détail Anti-Atlas · Tafraout · Tata",
+  "bbox": [
+   -9.9,
+   29.2,
+   -6.5,
+   30.7
+  ],
+  "zmin": 14,
+  "zmax": 14,
+  "q": 65,
+  "type": "detail",
+  "ordre": 15,
+  "apercus": []
+ }
 }

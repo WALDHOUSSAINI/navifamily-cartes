@@ -59,4 +59,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete "zone-$ZONE" -y --cleanup-tag 2>/dev/null || true
-          gh release create "zone-$ZONE" sortie/*.mbtiles apercus/$ZONE/*.jpg --title "Carte $ZONE" --notes "Carte NaviFamily $ZONE - © OpenStreetMap contributors (ODbL), relief Copernicus DEM © DLR/ESA."
+          shopt -s nullglob; F=(sortie/*.mbtiles apercus/$ZONE/*.jpg)
+          gh release create "zone-$ZONE" "${F[@]}" --title "Carte $ZONE" --notes "Carte NaviFamily $ZONE - © OpenStreetMap contributors (ODbL), relief Copernicus DEM © DLR/ESA."
+  catalogue:
+    needs: cartes
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Catalogue des cartes (pour l'application)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q || true
+          python3 scripts/catalogue.py
+          git config user.name "navifamily-bot"; git config user.email "bot@users.noreply.github.com"
+          git add catalogue.json; git commit -q -m "Catalogue des cartes" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done

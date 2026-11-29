@@ -1,3 +1,10 @@
-# relance cartouches 0518
+# v2 compressé 1112
+maroc
 sud-sahara
 atlas
+d-merzouga-zagora
+d-agadir-plage-blanche
+d-laayoune
+d-haut-atlas
+d-moyen-atlas
+d-anti-atlas

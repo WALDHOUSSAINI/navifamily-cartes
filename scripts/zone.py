@@ -9,6 +9,7 @@ PY = sys.executable
 out = 'work/' + nom
 os.makedirs('sortie', exist_ok=True)
 os.makedirs('apercus/' + nom, exist_ok=True)
+os.environ['WEBPQ'] = str(Z.get('q', 65))
 env = dict(os.environ)
 if Z.get('dem') == 90:
     env['DEM90'] = '1'
@@ -40,4 +41,4 @@ for k, v in pairs.items():
 if os.environ.get('SANS_TUILES') != '1':
     for var in os.environ.get('VARIANTES', 'doux').split(','):
         subprocess.run([PY, H + '/render.py', 'tiles', out, var, str(Z['zmin']), str(Z['zmax']),
-                        'sortie/navifamily-%s-%s.mbtiles' % (nom, var), str(W), str(S), str(E), str(N)], check=True)
+                        ('sortie/navifamily-%s.mbtiles' % nom if var == 'doux' else 'sortie/navifamily-%s-%s.mbtiles' % (nom, var)), str(W), str(S), str(E), str(N)], check=True)
