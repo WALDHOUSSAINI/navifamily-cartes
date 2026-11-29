@@ -1,0 +1,5 @@
+work/
+cache/
+sortie/
+__pycache__/
+journal.txt

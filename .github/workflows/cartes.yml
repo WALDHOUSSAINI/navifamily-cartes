@@ -1,0 +1,51 @@
+name: Fabrication des cartes NaviFamily
+on:
+  push:
+    paths: ['demande.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cartes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils (Mapnik, GDAL, Osmium)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-mapnik gdal-bin python3-gdal osmium-tool fonts-dejavu-core fonts-noto-core python3-pil python3-numpy
+      - name: Cache données (OSM + relief)
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: donnees-${{ hashFiles('demande.txt') }}-${{ github.run_id }}
+          restore-keys: donnees-
+      - name: Fabrication
+        run: |
+          ZONE=$(head -1 demande.txt | tr -d '\r ')
+          echo "ZONE=$ZONE" >> $GITHUB_ENV
+          export PY=/usr/bin/python3
+          set -o pipefail
+          /usr/bin/python3 scripts/zone.py "$ZONE" 2>&1 | grep -v "Mapnik LOG" | tee journal.txt
+      - name: Journal en cas d'échec
+        if: failure()
+        run: |
+          mkdir -p apercus; cp journal.txt apercus/ERREUR-journal.txt || true
+      - name: Enregistrer les aperçus dans le dépôt
+        if: always()
+        run: |
+          cp journal.txt apercus/${ZONE}-journal.txt 2>/dev/null || true
+          ls -la sortie || true
+          git config user.name "navifamily-bot"; git config user.email "bot@users.noreply.github.com"
+          git add apercus
+          git commit -m "Aperçus ${ZONE}" || exit 0
+          git pull --rebase -q || true
+          git push
+      - name: Publier les cartes (Releases)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "zone-$ZONE" -y --cleanup-tag 2>/dev/null || true
+          gh release create "zone-$ZONE" sortie/*.mbtiles apercus/$ZONE/*.jpg --title "Carte $ZONE" --notes "Carte NaviFamily $ZONE - © OpenStreetMap contributors (ODbL), relief Copernicus DEM GLO-30."

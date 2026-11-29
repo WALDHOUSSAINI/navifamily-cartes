@@ -1,0 +1,10 @@
+{
+  "test-merzouga": {"titre": "Test Merzouga / Erg Chebbi / Rissani", "bbox": [-4.45, 30.85, -3.80, 31.55], "zmin": 8, "zmax": 15,
+    "apercus": [
+      ["ensemble", "doux", 10, 31.20, -4.10],
+      ["merzouga", "doux", 12, 31.12, -4.02],
+      ["merzouga", "couleur", 12, 31.12, -4.02],
+      ["detail", "doux", 14, 31.10, -4.01],
+      ["detail", "couleur", 14, 31.10, -4.01]
+    ]}
+}
