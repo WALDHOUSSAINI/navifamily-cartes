@@ -1,5 +1,13 @@
 == Téléchargement OSM Maroc (Geofabrik)
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 707 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 610 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 426 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 434 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 441 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 425 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 425 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 424 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 426 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 529 ms: Couldn't connect to server
 Traceback (most recent call last):
   File "/home/runner/work/navifamily-cartes/navifamily-cartes/scripts/zone.py", line 17, in <module>
     subprocess.run(['bash', H + '/prep.sh', nom, str(W), str(S), str(E), str(N)], check=True, env=env)
