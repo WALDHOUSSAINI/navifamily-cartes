@@ -1,17 +1,150 @@
 == Téléchargement OSM Maroc
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 532 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 432 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 433 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 434 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 433 ms: Couldn't connect to server
-   + extrait Sahara ajouté
 == Découpe OSM -17.2,20.7,-1.0,35.95
-Node ID twice in input. Maybe you are using a history or change file?
-This command expects the input file to be ordered: First nodes in order of ID,
-then ways in order of ID, then relations in order of ID.
-Traceback (most recent call last):
-  File "/home/runner/work/navifamily-cartes/navifamily-cartes/scripts/zone.py", line 17, in <module>
-    subprocess.run(['bash', H + '/prep.sh', nom, str(W), str(S), str(E), str(N)], check=True, env=env)
-  File "/usr/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['bash', '/home/runner/work/navifamily-cartes/navifamily-cartes/scripts/prep.sh', 'maroc', '-17.2', '20.7', '-1.0', '35.95']' returned non-zero exit status 1.
+== Relief Copernicus GLO-30
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N22_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N23_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N24_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N24_00_W017_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N25_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N25_00_W017_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N25_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N26_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N26_00_W017_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N26_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N27_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N29_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N29_00_W017_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N29_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N29_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N29_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N29_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N30_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N30_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N30_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N30_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N30_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N30_00_W011_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W017_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N31_00_W011_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N32_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N32_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N32_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N32_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N32_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N32_00_W011_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W011_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N33_00_W010_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W017_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W011_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W010_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W009_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N34_00_W008_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W018_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W017_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W016_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W015_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W011_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W010_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W009_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_30_N35_00_W008_00_DEM : mer ?)
+== Zone maroc prête dans work/maroc
+aperçu apercus/maroc/ensemble_doux_z6.png
+aperçu apercus/maroc/marrakech_doux_z11.png
+aperçu apercus/maroc/laayoune_doux_z11.png
+  z5 ok (6 tuiles au total)
+  z6 ok (22 tuiles au total)
+  z7 ok (71 tuiles au total)
+  z8 ok (240 tuiles au total)
+  z9 ok (840 tuiles au total)
+  z10 ok (3190 tuiles au total)
+  z11 ok (12490 tuiles au total)
+  z12 ok (49305 tuiles au total)
+MBTiles: sortie/navifamily-maroc-doux.mbtiles  321.6 Mo  49305 tuiles
