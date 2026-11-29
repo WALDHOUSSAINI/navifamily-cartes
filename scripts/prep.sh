@@ -15,7 +15,7 @@ if [ ! -s "$PBF" ]; then
   curl -sSfL -o "$PBF" https://download.geofabrik.de/africa/morocco-latest.osm.pbf
 fi
 echo "== Découpe OSM $W,$S,$E,$N"
-osmium extract -b "$W,$S,$E,$N" --overwrite -o "$OUT/zone.osm.pbf" "$PBF"
+osmium extract -s smart -b "$W,$S,$E,$N" --overwrite -o "$OUT/zone.osm.pbf" "$PBF"
 
 G="$OUT/zone.gpkg"; rm -f "$G"
 OPT=(-dialect SQLite -oo CONFIG_FILE="$HERE/osmconf.ini" -t_srs EPSG:3857 -lco SPATIAL_INDEX=YES)
@@ -38,10 +38,10 @@ for lat in $(seq $(fl "$S") $(fl "$N")); do
   for lon in $(seq $(fl "$W") $(fl "$E")); do
     if [ "$lat" -ge 0 ]; then LA=$(printf 'N%02d' "$lat"); else LA=$(printf 'S%02d' $((-lat))); fi
     if [ "$lon" -ge 0 ]; then LO=$(printf 'E%03d' "$lon"); else LO=$(printf 'W%03d' $((-lon))); fi
-    NM="Copernicus_DSM_COG_10_${LA}_00_${LO}_00_DEM"
+    if [ "${DEM90:-0}" = 1 ]; then NM="Copernicus_DSM_COG_30_${LA}_00_${LO}_00_DEM"; BK=copernicus-dem-90m; else NM="Copernicus_DSM_COG_10_${LA}_00_${LO}_00_DEM"; BK=copernicus-dem-30m; fi
     F="cache/dem/$NM.tif"
     if [ ! -s "$F" ]; then
-      curl -sSfL -o "$F" "https://copernicus-dem-30m.s3.amazonaws.com/$NM/$NM.tif" || { rm -f "$F"; echo "  (pas de dalle $NM : mer ?)"; continue; }
+      curl -sSfL -o "$F" "https://$BK.s3.amazonaws.com/$NM/$NM.tif" || { rm -f "$F"; echo "  (pas de dalle $NM : mer ?)"; continue; }
     fi
     TILES+=("$F")
   done
@@ -55,8 +55,8 @@ read X0 Y0 X1 Y1 < <(echo "$W $S $E $N" | awk '{pi=3.14159265358979;R=6378137;
 RES=${DEMRES:-25}
 gdalwarp -q -overwrite -t_srs EPSG:3857 -te $X0 $Y0 $X1 $Y1 -tr $RES $RES -r cubic -dstnodata -9999 -co COMPRESS=DEFLATE -co TILED=YES "$OUT/dem.vrt" "$OUT/dem.tif"
 gdaldem hillshade -q "$OUT/dem.tif" "$OUT/hs.tif" -multidirectional -z ${RELIEF_Z:-1.6} -compute_edges -co COMPRESS=DEFLATE -co TILED=YES
-for P in "$HERE"/palette_*.txt; do
-  V=$(basename "$P" .txt); V=${V#palette_}
+for V in ${VARIANTES:-doux}; do
+  P="$HERE/palette_$V.txt"
   gdaldem color-relief -q "$OUT/dem.tif" "$P" "$OUT/color_$V.tif" -co COMPRESS=DEFLATE -co TILED=YES
   $PY "$HERE/blend.py" "$OUT/color_$V.tif" "$OUT/hs.tif" "$OUT/base_$V.tif"
   gdaladdo -q -r average "$OUT/base_$V.tif" 2 4 8 16 32

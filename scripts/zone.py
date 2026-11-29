@@ -9,7 +9,12 @@ PY = sys.executable
 out = 'work/' + nom
 os.makedirs('sortie', exist_ok=True)
 os.makedirs('apercus/' + nom, exist_ok=True)
-subprocess.run(['bash', H + '/prep.sh', nom, str(W), str(S), str(E), str(N)], check=True)
+env = dict(os.environ)
+if Z.get('dem') == 90:
+    env['DEM90'] = '1'
+if Z.get('demres'):
+    env['DEMRES'] = str(Z['demres'])
+subprocess.run(['bash', H + '/prep.sh', nom, str(W), str(S), str(E), str(N)], check=True, env=env)
 imgs = []
 for (lib, var, z, lat, lon) in Z.get('apercus', []):
     p = 'apercus/%s/%s_%s_z%d.png' % (nom, lib, var, z)

@@ -1,10 +1,10 @@
 {
   "test-merzouga": {"titre": "Test Merzouga / Erg Chebbi / Rissani", "bbox": [-4.45, 30.85, -3.80, 31.55], "zmin": 8, "zmax": 15,
-    "apercus": [
-      ["ensemble", "doux", 10, 31.20, -4.10],
-      ["merzouga", "doux", 12, 31.12, -4.02],
-      ["merzouga", "couleur", 12, 31.12, -4.02],
-      ["detail", "doux", 14, 31.10, -4.01],
-      ["detail", "couleur", 14, 31.10, -4.01]
-    ]}
+    "apercus": [["merzouga", "doux", 12, 31.12, -4.02], ["detail", "doux", 14, 31.10, -4.01]]},
+  "maroc": {"titre": "Maroc entier jusqu'à Laâyoune et au-delà", "bbox": [-17.2, 20.7, -1.0, 35.95], "zmin": 5, "zmax": 12, "dem": 90, "demres": 120,
+    "apercus": [["ensemble", "doux", 6, 29.0, -9.0], ["marrakech", "doux", 11, 31.63, -8.0], ["laayoune", "doux", 11, 27.15, -13.2]]},
+  "sud-sahara": {"titre": "Sud & Sahara détaillé : Merzouga, Zagora, M'Hamid, Chegaga, Guelmim, Plage Blanche, Agadir, Laâyoune", "bbox": [-14.0, 26.9, -3.6, 31.6], "zmin": 8, "zmax": 14, "demres": 30,
+    "apercus": [["mhamid", "doux", 12, 29.82, -5.72], ["chegaga", "doux", 12, 29.86, -6.25], ["plage-blanche", "doux", 12, 28.95, -10.40], ["laayoune", "doux", 12, 27.15, -13.20]]},
+  "atlas": {"titre": "Atlas détaillé : Haut, Moyen et Anti-Atlas", "bbox": [-9.9, 29.2, -3.5, 34.0], "zmin": 8, "zmax": 14, "demres": 30,
+    "apercus": [["toubkal", "doux", 12, 31.06, -7.915], ["imilchil", "doux", 12, 32.15, -5.63], ["tafraout", "doux", 12, 29.72, -8.97]]}
 }

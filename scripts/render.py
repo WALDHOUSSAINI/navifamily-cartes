@@ -102,12 +102,6 @@ def style_xml(zone, variante, trace=None):
                            '<LineSymbolizer stroke="#ff6a00" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></Rule>',
                   '<Datasource><Parameter name="type">geojson</Parameter><Parameter name="file">%s</Parameter></Datasource>' % os.path.abspath(trace)))
 
-    # --- noms de routes ---
-    L.append(('noms_routes', '''
-<Rule><Filter>[ref]!=null and ([highway]='trunk' or [highway]='primary' or [highway]='secondary' or [highway]='motorway')</Filter>%s
-<ShieldSymbolizer fontset-name="gras" size="10" fill="#ffffff" placement="line" spacing="400" minimum-distance="120" file="%s" unlock-image="true">[ref]</ShieldSymbolizer></Rule>
-''' % (zr(10), SHIELD), ogr(g, 'roads')))
-
     # --- sommets ---
     L.append(('sommets', '''
 <Rule><Filter>[natural]='peak' or [natural]='volcano'</Filter>%s
@@ -126,6 +120,12 @@ def style_xml(zone, variante, trace=None):
         place("[place]='locality' or [place]='isolated_dwelling'", 11.5, 13, font='italique', col='#3b2b1e'),
     ]), gj(os.path.join(os.path.dirname(g), 'places.geojson'))))
 
+    # --- noms de routes ---
+    L.append(('noms_routes', '''
+<Rule><Filter>[ref]!=null and ([highway]='trunk' or [highway]='primary' or [highway]='secondary' or [highway]='motorway')</Filter>%s
+<ShieldSymbolizer fontset-name="gras" size="9.5" fill="#ffffff" placement="line" spacing="400" minimum-distance="120" file="%s" unlock-image="true">[ref]</ShieldSymbolizer></Rule>
+''' % (zr(10), SHIELD), ogr(g, 'roads')))
+
     styles = ''.join('<Style name="%s">%s</Style>' % (n, s) for n, s, _ in L)
     layers = ''.join('<Layer name="%s" srs="%s"><StyleName>%s</StyleName>%s</Layer>' % (n, LL if n == 'trace' else MERC, n, d) for n, _, d in L)
     return ('<?xml version="1.0" encoding="utf-8"?><Map srs="' + MERC + '" background-color="#ece8de" buffer-size="160">'
@@ -137,9 +137,9 @@ SHIELD = '/tmp/nf_shield.png'
 
 def make_shield():
     from PIL import ImageDraw
-    im = Image.new('RGBA', (34, 18), (0, 0, 0, 0))
+    im = Image.new('RGBA', (52, 18), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, 33, 17), radius=4, fill=(60, 60, 60, 255), outline=(255, 255, 255, 255), width=2)
+    d.rounded_rectangle((0, 0, 51, 17), radius=4, fill=(60, 60, 60, 255), outline=(255, 255, 255, 255), width=2)
     im.save(SHIELD)
 
 
@@ -173,6 +173,37 @@ def build_map(zone, variante, w, h, trace=None):
     return m
 
 
+_M = None
+
+
+def _init(zone, variante):
+    global _M
+    _M = build_map(zone, variante, TS, TS)
+
+
+def _meta(job):
+    z, mx, my, k, x1, y1 = job
+    m = _M
+    m.resize(TS * k, TS * k)
+    a = tile_bounds(z, mx, my + k - 1)
+    b = tile_bounds(z, mx + k - 1, my)
+    m.zoom_to_box(mapnik.Box2d(a[0], a[1], b[2], b[3]))
+    im = mapnik.Image(TS * k, TS * k)
+    mapnik.render(m, im, SF)
+    big = Image.open(io.BytesIO(im.tostring('png32'))).convert('RGB')
+    rows = []
+    for i in range(k):
+        for j in range(k):
+            tx, ty = mx + i, my + j
+            if tx > x1 or ty > y1:
+                continue
+            t = big.crop((i * TS, j * TS, (i + 1) * TS, (j + 1) * TS))
+            buf = io.BytesIO()
+            t.save(buf, 'WEBP', quality=int(os.environ.get('WEBPQ', '78')), method=4)
+            rows.append((z, tx, (2 ** z - 1) - ty, buf.getvalue()))
+    return rows
+
+
 def cmd_tiles(zone, variante, zmin, zmax, out, w, s, e, n):
     zmin, zmax = int(zmin), int(zmax)
     w, s, e, n = map(float, (w, s, e, n))
@@ -189,35 +220,20 @@ def cmd_tiles(zone, variante, zmin, zmax, out, w, s, e, n):
                 description='NaviFamily - style %s' % variante)
     db.executemany('INSERT INTO metadata VALUES (?,?)', meta.items())
     M = 8
-    m = build_map(zone, variante, TS * M, TS * M)
-    total = 0
+    jobs_all = []
     for z in range(zmin, zmax + 1):
         x0, y0, x1, y1 = tile_range(z, w, s, e, n)
-        k = min(M, x1 - x0 + 1, y1 - y0 + 1, 2 ** z)
-        k = max(1, k)
-        for mx in range(x0, x1 + 1, k):
-            for my in range(y0, y1 + 1, k):
-                m.resize(TS * k, TS * k)
-                a = tile_bounds(z, mx, my + k - 1)
-                b = tile_bounds(z, mx + k - 1, my)
-                m.zoom_to_box(mapnik.Box2d(a[0], a[1], b[2], b[3]))
-                im = mapnik.Image(TS * k, TS * k)
-                mapnik.render(m, im, SF)
-                big = Image.open(io.BytesIO(im.tostring('png32'))).convert('RGB')
-                rows = []
-                for i in range(k):
-                    for j in range(k):
-                        tx, ty = mx + i, my + j
-                        if tx > x1 or ty > y1:
-                            continue
-                        t = big.crop((i * TS, j * TS, (i + 1) * TS, (j + 1) * TS))
-                        buf = io.BytesIO()
-                        t.save(buf, 'WEBP', quality=int(os.environ.get('WEBPQ', '78')), method=4)
-                        rows.append((z, tx, (2 ** z - 1) - ty, buf.getvalue()))
+        k = max(1, min(M, x1 - x0 + 1, y1 - y0 + 1, 2 ** z))
+        jobs_all.append((z, [(z, mx, my, k, x1, y1) for mx in range(x0, x1 + 1, k) for my in range(y0, y1 + 1, k)]))
+    import multiprocessing as mp
+    total = 0
+    with mp.Pool(int(os.environ.get('CPU', str(os.cpu_count() or 2))), initializer=_init, initargs=(zone, variante)) as pool:
+        for z, jobs in jobs_all:
+            for rows in pool.imap_unordered(_meta, jobs, chunksize=1):
                 db.executemany('INSERT OR REPLACE INTO tiles VALUES (?,?,?,?)', rows)
                 total += len(rows)
-        db.commit()
-        print('  z%d ok (%d tuiles au total)' % (z, total), flush=True)
+            db.commit()
+            print('  z%d ok (%d tuiles au total)' % (z, total), flush=True)
     db.execute('VACUUM')
     db.close()
     print('MBTiles: %s  %.1f Mo  %d tuiles' % (out, os.path.getsize(out) / 1e6, total))

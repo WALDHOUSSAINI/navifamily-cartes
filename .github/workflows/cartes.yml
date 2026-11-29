@@ -6,11 +6,28 @@ on:
 permissions:
   contents: write
 jobs:
-  cartes:
+  liste:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    outputs:
+      zones: ${{ steps.l.outputs.zones }}
     steps:
       - uses: actions/checkout@v4
+      - id: l
+        run: echo "zones=$(grep -v '^#' demande.txt | tr -d '\r ' | grep . | jq -R . | jq -cs .)" >> $GITHUB_OUTPUT
+  cartes:
+    needs: liste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        zone: ${{ fromJson(needs.liste.outputs.zones) }}
+    env:
+      ZONE: ${{ matrix.zone }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Place disque
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
       - name: Outils (Mapnik, GDAL, Osmium)
         run: |
           sudo apt-get update -qq
@@ -19,33 +36,27 @@ jobs:
         uses: actions/cache@v4
         with:
           path: cache
-          key: donnees-${{ hashFiles('demande.txt') }}-${{ github.run_id }}
-          restore-keys: donnees-
+          key: donnees-${{ matrix.zone }}-${{ github.run_id }}
+          restore-keys: donnees-${{ matrix.zone }}-
       - name: Fabrication
         run: |
-          ZONE=$(head -1 demande.txt | tr -d '\r ')
-          echo "ZONE=$ZONE" >> $GITHUB_ENV
           export PY=/usr/bin/python3
           set -o pipefail
-          /usr/bin/python3 scripts/zone.py "$ZONE" 2>&1 | grep -v "Mapnik LOG" | tee journal.txt
-      - name: Journal en cas d'échec
-        if: failure()
-        run: |
-          mkdir -p apercus; cp journal.txt apercus/ERREUR-journal.txt || true
+          /usr/bin/python3 scripts/zone.py "$ZONE" 2>&1 | grep --line-buffered -v "Mapnik LOG" | tee journal.txt
+          rm -rf work
       - name: Enregistrer les aperçus dans le dépôt
         if: always()
         run: |
-          cp journal.txt apercus/${ZONE}-journal.txt 2>/dev/null || true
-          ls -la sortie || true
+          mkdir -p apercus; cp journal.txt apercus/${ZONE}-journal.txt 2>/dev/null || true
+          ls -la sortie || true; df -h / | tail -1
           git config user.name "navifamily-bot"; git config user.email "bot@users.noreply.github.com"
           git add apercus
-          git commit -m "Aperçus ${ZONE}" || exit 0
-          git pull --rebase -q || true
-          git push
+          git commit -q -m "Aperçus ${ZONE}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done
       - name: Publier les cartes (Releases)
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete "zone-$ZONE" -y --cleanup-tag 2>/dev/null || true
-          gh release create "zone-$ZONE" sortie/*.mbtiles apercus/$ZONE/*.jpg --title "Carte $ZONE" --notes "Carte NaviFamily $ZONE - © OpenStreetMap contributors (ODbL), relief Copernicus DEM GLO-30."
+          gh release create "zone-$ZONE" sortie/*.mbtiles apercus/$ZONE/*.jpg --title "Carte $ZONE" --notes "Carte NaviFamily $ZONE - © OpenStreetMap contributors (ODbL), relief Copernicus DEM © DLR/ESA."
