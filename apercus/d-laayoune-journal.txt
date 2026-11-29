@@ -1,0 +1,6 @@
+== Téléchargement OSM Maroc
+== Découpe OSM -14.0,26.9,-11.5,28.3
+== Relief Copernicus GLO-30
+== Zone d-laayoune prête dans work/d-laayoune
+  z14 ok (8395 tuiles au total)
+MBTiles: sortie/navifamily-d-laayoune.mbtiles  19.0 Mo  8395 tuiles
