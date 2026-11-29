@@ -1,13 +1,8 @@
-== Téléchargement OSM Maroc
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 643 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 434 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 435 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 430 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 432 ms: Couldn't connect to server
 == Découpe OSM -9.0,30.7,-5.0,32.2
 == Relief Copernicus GLO-30
 == Zone d-haut-atlas prête dans work/d-haut-atlas
-  could not determine extent, layer 'borders' appears to have no featurescould not determine extent, layer 'borders' appears to have no features
+ could not determine extent, layer 'borders' appears to have no features
 
   z14 ok (14823 tuiles au total)
-MBTiles: sortie/navifamily-d-haut-atlas.mbtiles  160.3 Mo  14823 tuiles
+  noms : 2531
+MBTiles: sortie/navifamily-d-haut-atlas.mbtiles  157.6 Mo  14823 tuiles
