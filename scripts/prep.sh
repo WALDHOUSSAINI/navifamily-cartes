@@ -16,10 +16,6 @@ if [ ! -s "$PBF" ]; then
   get "$PBF" https://download.geofabrik.de/africa/morocco-latest.osm.pbf \
    || get "$PBF" https://download.openstreetmap.fr/extracts/africa/morocco-latest.osm.pbf \
    || { echo "OSM indisponible"; exit 7; }
-  # Sahara (Laâyoune, Dakhla) : extrait séparé chez openstreetmap.fr, ajouté s'il existe
-  if get cache/ws.osm.pbf https://download.openstreetmap.fr/extracts/africa/western_sahara-latest.osm.pbf; then
-    osmium merge "$PBF" cache/ws.osm.pbf -o cache/fus.osm.pbf --overwrite && mv cache/fus.osm.pbf "$PBF" && echo "   + extrait Sahara ajouté"
-  fi
 fi
 echo "== Découpe OSM $W,$S,$E,$N"
 osmium extract -s smart -b "$W,$S,$E,$N" --overwrite -o "$OUT/zone.osm.pbf" "$PBF"

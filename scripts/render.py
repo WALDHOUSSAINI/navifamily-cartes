@@ -122,7 +122,7 @@ def style_xml(zone, variante, trace=None):
 
     # --- noms de routes ---
     L.append(('noms_routes', '''
-<Rule><Filter>[ref]!=null and ([highway]='trunk' or [highway]='primary' or [highway]='secondary' or [highway]='motorway')</Filter>%s
+<Rule><Filter>[ref].match('^[A-Z]{1,3} ?[0-9]{1,4}$') and ([highway]='trunk' or [highway]='primary' or [highway]='secondary' or [highway]='motorway')</Filter>%s
 <ShieldSymbolizer fontset-name="gras" size="9.5" fill="#ffffff" placement="line" spacing="400" minimum-distance="120" file="%s" unlock-image="true">[ref]</ShieldSymbolizer></Rule>
 ''' % (zr(10), SHIELD), ogr(g, 'roads')))
 
