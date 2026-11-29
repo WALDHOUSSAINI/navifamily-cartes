@@ -1,0 +1,37 @@
+== Téléchargement OSM Maroc (Geofabrik)
+== Découpe OSM -14.0,26.9,-3.6,31.6
+== Relief Copernicus GLO-30
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N29_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N29_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N30_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N30_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N30_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N30_00_W011_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N31_00_W014_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N31_00_W013_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N31_00_W012_00_DEM : mer ?)
+curl: (22) The requested URL returned error: 404
+  (pas de dalle Copernicus_DSM_COG_10_N31_00_W011_00_DEM : mer ?)
+== Zone sud-sahara prête dans work/sud-sahara
+aperçu apercus/sud-sahara/mhamid_doux_z12.png
+aperçu apercus/sud-sahara/chegaga_doux_z12.png
+aperçu apercus/sud-sahara/plage-blanche_doux_z12.png
+aperçu apercus/sud-sahara/laayoune_doux_z12.png
+ could not determine extent, layer 'borders' appears to have no features
+  z8 ok (40 tuiles au total)
+  z9 ok (175 tuiles au total)
+  z10 ok (655 tuiles au total)
+  z11 ok (2575 tuiles au total)
+  z12 ok (10135 tuiles au total)
+  z13 ok (39647 tuiles au total)
+  z14 ok (156972 tuiles au total)
+MBTiles: sortie/navifamily-sud-sahara-doux.mbtiles  1005.1 Mo  156972 tuiles
