@@ -11,8 +11,15 @@ PY=${PY:-python3}
 # ---------- 1. OSM ----------
 PBF=${PBF:-cache/morocco-latest.osm.pbf}
 if [ ! -s "$PBF" ]; then
-  echo "== Téléchargement OSM Maroc (Geofabrik)"
-  curl -sSfL --retry 8 --retry-delay 45 --retry-all-errors --connect-timeout 30 -o "$PBF" https://download.geofabrik.de/africa/morocco-latest.osm.pbf
+  echo "== Téléchargement OSM Maroc"
+  get() { curl -sSfL --retry 4 --retry-delay 30 --retry-all-errors --connect-timeout 30 -o "$1" "$2"; }
+  get "$PBF" https://download.geofabrik.de/africa/morocco-latest.osm.pbf \
+   || get "$PBF" https://download.openstreetmap.fr/extracts/africa/morocco-latest.osm.pbf \
+   || { echo "OSM indisponible"; exit 7; }
+  # Sahara (Laâyoune, Dakhla) : extrait séparé chez openstreetmap.fr, ajouté s'il existe
+  if get cache/ws.osm.pbf https://download.openstreetmap.fr/extracts/africa/western_sahara-latest.osm.pbf; then
+    osmium merge "$PBF" cache/ws.osm.pbf -o cache/fus.osm.pbf --overwrite && mv cache/fus.osm.pbf "$PBF" && echo "   + extrait Sahara ajouté"
+  fi
 fi
 echo "== Découpe OSM $W,$S,$E,$N"
 osmium extract -s smart -b "$W,$S,$E,$N" --overwrite -o "$OUT/zone.osm.pbf" "$PBF"
