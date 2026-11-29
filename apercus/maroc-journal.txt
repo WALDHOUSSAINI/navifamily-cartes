@@ -146,4 +146,5 @@ aperçu apercus/maroc/laayoune_doux_z11.png
   z10 ok (3190 tuiles au total)
   z11 ok (12490 tuiles au total)
   z12 ok (49305 tuiles au total)
-MBTiles: sortie/navifamily-maroc.mbtiles  269.0 Mo  49305 tuiles
+  noms : 13818
+MBTiles: sortie/navifamily-maroc.mbtiles  258.6 Mo  49305 tuiles
