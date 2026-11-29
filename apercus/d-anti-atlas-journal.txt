@@ -1,0 +1,6 @@
+== Téléchargement OSM Maroc
+== Découpe OSM -9.9,29.2,-6.5,30.7
+== Relief Copernicus GLO-30
+== Zone d-anti-atlas prête dans work/d-anti-atlas
+  z14 ok (12480 tuiles au total)
+MBTiles: sortie/navifamily-d-anti-atlas.mbtiles  123.0 Mo  12480 tuiles
