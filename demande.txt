@@ -1,4 +1,4 @@
-# v2 compressé 1112
+# v3 noms réglables 2146
 maroc
 sud-sahara
 atlas

@@ -10,6 +10,7 @@ out = 'work/' + nom
 os.makedirs('sortie', exist_ok=True)
 os.makedirs('apercus/' + nom, exist_ok=True)
 os.environ['WEBPQ'] = str(Z.get('q', 65))
+os.environ.setdefault('NOLABELS', '1')  # v4.2 : noms dessinés par l'appli (taille réglable)
 env = dict(os.environ)
 if Z.get('dem') == 90:
     env['DEM90'] = '1'

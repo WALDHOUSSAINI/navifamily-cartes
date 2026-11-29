@@ -102,11 +102,12 @@ def style_xml(zone, variante, trace=None):
                            '<LineSymbolizer stroke="#ff6a00" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></Rule>',
                   '<Datasource><Parameter name="type">geojson</Parameter><Parameter name="file">%s</Parameter></Datasource>' % os.path.abspath(trace)))
 
+    NOL = os.environ.get('NOLABELS') == '1'   # v4.2 : noms affichés par l'appli (taille réglable)
     # --- sommets ---
     L.append(('sommets', '''
 <Rule><Filter>[natural]='peak' or [natural]='volcano'</Filter>%s
 <TextSymbolizer fontset-name="italique" size="11" fill="#4a3424" halo-fill="rgba(255,255,255,0.85)" halo-radius="1.6" dy="-8" placement-type="simple" placements="N,S,E,W">'▲ ' + [label] + ' ' + [ele]</TextSymbolizer></Rule>
-''' % zr(12), gj(os.path.join(os.path.dirname(g), 'peaks.geojson'))))
+''' % zr(12), gj(os.path.join(os.path.dirname(g), 'peaks.geojson')))) if not NOL else None
 
     # --- localités ---
     def place(f, size, z, font='gras', col='#111111', tr='none'):
@@ -118,7 +119,7 @@ def style_xml(zone, variante, trace=None):
         place("[place]='village' or [place]='suburb'", 14, 10),
         place("[place]='hamlet'", 12.5, 12, font='normal', col='#222222'),
         place("[place]='locality' or [place]='isolated_dwelling'", 11.5, 13, font='italique', col='#3b2b1e'),
-    ]), gj(os.path.join(os.path.dirname(g), 'places.geojson'))))
+    ]), gj(os.path.join(os.path.dirname(g), 'places.geojson')))) if not NOL else None
 
     # --- noms de routes ---
     L.append(('noms_routes', '''
@@ -126,6 +127,7 @@ def style_xml(zone, variante, trace=None):
 <ShieldSymbolizer fontset-name="gras" size="9.5" fill="#ffffff" placement="line" spacing="400" minimum-distance="120" file="%s" unlock-image="true">[ref]</ShieldSymbolizer></Rule>
 ''' % (zr(10), SHIELD), ogr(g, 'roads')))
 
+    L = [x for x in L if x]
     styles = ''.join('<Style name="%s">%s</Style>' % (n, s) for n, s, _ in L)
     layers = ''.join('<Layer name="%s" srs="%s"><StyleName>%s</StyleName>%s</Layer>' % (n, LL if n == 'trace' else MERC, n, d) for n, _, d in L)
     return ('<?xml version="1.0" encoding="utf-8"?><Map srs="' + MERC + '" background-color="#ece8de" buffer-size="160">'
@@ -234,9 +236,41 @@ def cmd_tiles(zone, variante, zmin, zmax, out, w, s, e, n):
                 total += len(rows)
             db.commit()
             print('  z%d ok (%d tuiles au total)' % (z, total), flush=True)
+    add_noms(db, zone, w, s, e, n)
     db.execute('VACUUM')
     db.close()
     print('MBTiles: %s  %.1f Mo  %d tuiles' % (out, os.path.getsize(out) / 1e6, total))
+
+
+NOMS_Z = {'city': 5, 'town': 7, 'village': 10, 'suburb': 11, 'hamlet': 12, 'locality': 13, 'isolated_dwelling': 14, 'peak': 11, 'volcano': 11}
+
+
+def add_noms(db, zone, w, s, e, n):
+    """v4.2 : noms de lieux et sommets dans le MBTiles (table noms), dessinés par l'appli à la taille choisie."""
+    import json as _j
+    db.executescript('CREATE TABLE IF NOT EXISTS noms (lat real, lon real, k text, z integer, nom text, ele text); DELETE FROM noms;')
+    rows = []
+    for f, key in (('places.geojson', 'place'), ('peaks.geojson', 'natural')):
+        try:
+            gj_ = _j.load(open(os.path.join(zone, f)))
+        except Exception:
+            continue
+        for ft in gj_.get('features', []):
+            pr, gm = ft.get('properties') or {}, ft.get('geometry') or {}
+            nom = (pr.get('label') or '').strip()
+            if not nom or gm.get('type') != 'Point':
+                continue
+            x, y = gm['coordinates'][:2]
+            lon = x * 180.0 / ORIG
+            lat = math.degrees(2 * math.atan(math.exp(y / R)) - math.pi / 2)
+            if not (w <= lon <= e and s <= lat <= n):
+                continue
+            k = pr.get(key) or ''
+            rows.append((lat, lon, k, NOMS_Z.get(k, 14), nom, str(pr.get('ele') or '')))
+    db.executemany('INSERT INTO noms VALUES (?,?,?,?,?,?)', rows)
+    db.execute('CREATE INDEX IF NOT EXISTS noms_i ON noms (lat, lon)')
+    db.commit()
+    print('  noms : %d' % len(rows))
 
 
 def cmd_preview(zone, variante, z, lat, lon, out, W=1080, H=1500, trace=None):
