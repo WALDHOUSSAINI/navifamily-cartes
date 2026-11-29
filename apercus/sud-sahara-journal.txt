@@ -25,12 +25,10 @@ aperçu apercus/sud-sahara/mhamid_doux_z12.png
 aperçu apercus/sud-sahara/chegaga_doux_z12.png
 aperçu apercus/sud-sahara/plage-blanche_doux_z12.png
 aperçu apercus/sud-sahara/laayoune_doux_z12.png
- could not determine extent, layer 'borders' appears to have no features
   z8 ok (40 tuiles au total)
   z9 ok (175 tuiles au total)
   z10 ok (655 tuiles au total)
   z11 ok (2575 tuiles au total)
   z12 ok (10135 tuiles au total)
   z13 ok (39647 tuiles au total)
-  z14 ok (156972 tuiles au total)
-MBTiles: sortie/navifamily-sud-sahara-doux.mbtiles  1005.1 Mo  156972 tuiles
+MBTiles: sortie/navifamily-sud-sahara.mbtiles  335.7 Mo  39647 tuiles
