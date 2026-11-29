@@ -18,5 +18,4 @@ aperçu apercus/atlas/tafraout_doux_z12.png
   z11 ok (1723 tuiles au total)
   z12 ok (6533 tuiles au total)
   z13 ok (25496 tuiles au total)
-  z14 ok (100832 tuiles au total)
-MBTiles: sortie/navifamily-atlas-doux.mbtiles  1232.3 Mo  100832 tuiles
+MBTiles: sortie/navifamily-atlas.mbtiles  428.3 Mo  25496 tuiles
