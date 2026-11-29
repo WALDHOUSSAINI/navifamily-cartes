@@ -1,4 +1,3 @@
-== Téléchargement OSM Maroc (Geofabrik)
 == Découpe OSM -9.9,29.2,-3.5,34.0
 == Relief Copernicus GLO-30
 curl: (22) The requested URL returned error: 404
@@ -20,4 +19,4 @@ aperçu apercus/atlas/tafraout_doux_z12.png
   z12 ok (6533 tuiles au total)
   z13 ok (25496 tuiles au total)
   z14 ok (100832 tuiles au total)
-MBTiles: sortie/navifamily-atlas-doux.mbtiles  1232.4 Mo  100832 tuiles
+MBTiles: sortie/navifamily-atlas-doux.mbtiles  1232.3 Mo  100832 tuiles
