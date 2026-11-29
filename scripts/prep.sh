@@ -12,7 +12,7 @@ PY=${PY:-python3}
 PBF=${PBF:-cache/morocco-latest.osm.pbf}
 if [ ! -s "$PBF" ]; then
   echo "== Téléchargement OSM Maroc (Geofabrik)"
-  curl -sSfL -o "$PBF" https://download.geofabrik.de/africa/morocco-latest.osm.pbf
+  curl -sSfL --retry 8 --retry-delay 45 --retry-all-errors --connect-timeout 30 -o "$PBF" https://download.geofabrik.de/africa/morocco-latest.osm.pbf
 fi
 echo "== Découpe OSM $W,$S,$E,$N"
 osmium extract -s smart -b "$W,$S,$E,$N" --overwrite -o "$OUT/zone.osm.pbf" "$PBF"
@@ -41,7 +41,7 @@ for lat in $(seq $(fl "$S") $(fl "$N")); do
     if [ "${DEM90:-0}" = 1 ]; then NM="Copernicus_DSM_COG_30_${LA}_00_${LO}_00_DEM"; BK=copernicus-dem-90m; else NM="Copernicus_DSM_COG_10_${LA}_00_${LO}_00_DEM"; BK=copernicus-dem-30m; fi
     F="cache/dem/$NM.tif"
     if [ ! -s "$F" ]; then
-      curl -sSfL -o "$F" "https://$BK.s3.amazonaws.com/$NM/$NM.tif" || { rm -f "$F"; echo "  (pas de dalle $NM : mer ?)"; continue; }
+      curl -sSfL --retry 5 --retry-delay 20 --connect-timeout 30 -o "$F" "https://$BK.s3.amazonaws.com/$NM/$NM.tif" || { rm -f "$F"; echo "  (pas de dalle $NM : mer ?)"; continue; }
     fi
     TILES+=("$F")
   done
