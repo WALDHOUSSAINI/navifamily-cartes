@@ -1,0 +1,18 @@
+Bienvenue. Voici comment rejoindre l'événement N F, 7 K C 7 : le Rallye Merzouga 2026.
+D'abord, installe l'application. Ouvre le fichier NaviFamily Participant, puis touche : Installer. Si Android bloque, autorise l'installation d'applications inconnues, puis recommence.
+Ouvre l'application, et touche l'antenne, en haut de l'écran.
+Choisis : Rejoindre une course ou une sortie.
+Tape le code : N F, 7 K C 7.
+Puis, ton prénom.
+Accepte le suivi, et autorise la position, les SMS et le Bluetooth.
+Le GPX officiel est déjà sur le serveur. Réponds oui, pour le télécharger.
+C'est fait ! Tu es inscrit, et le parcours apparaît sur la carte.
+Deux façons de rouler. Avec un téléphone seul, c'est tout : garde le Bluetooth allumé, et le téléphone chargé. Avec une tablette et un téléphone, la tablette navigue, et le téléphone veille dans la poche.
+Sur la tablette, touche l'antenne, puis : Mode secours.
+Choisis : Cet appareil est la tablette principale.
+Un code de cinq caractères s'affiche. Note-le.
+Sur le téléphone, même menu : Mode secours, puis : Téléphone de secours. Entre le même nom, et le code affiché sur la tablette.
+Le téléphone suit la tablette, écran éteint, dans la poche. Si la tablette tombe en panne, il sonne : touche alors, Reprendre la navigation.
+En cas d'urgence, appuie trois secondes sur le bouton rouge, S O S.
+Sans réseau, le SOS part tout seul, dès qu'il y a une barre. Et grâce au Bluetooth, les autres concurrents relaient ton SOS.
+Bonne route ! Et à bientôt, sur l'événement N F, 7 K C 7.
