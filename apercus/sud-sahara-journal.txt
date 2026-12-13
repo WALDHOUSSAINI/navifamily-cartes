@@ -1,3 +1,4 @@
+== Téléchargement OSM Maroc
 == Découpe OSM -14.0,26.9,-3.6,31.6
 == Relief Copernicus GLO-30
 curl: (22) The requested URL returned error: 404
@@ -32,4 +33,4 @@ aperçu apercus/sud-sahara/laayoune_doux_z12.png
   z12 ok (10135 tuiles au total)
   z13 ok (39647 tuiles au total)
   noms : 5218
-MBTiles: sortie/navifamily-sud-sahara.mbtiles  327.9 Mo  39647 tuiles
+MBTiles: sortie/navifamily-sud-sahara.mbtiles  317.8 Mo  39647 tuiles
