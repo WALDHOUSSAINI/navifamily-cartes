@@ -1,8 +1,8 @@
+== Téléchargement OSM Maroc
 == Découpe OSM -7.0,29.5,-3.6,31.6
 == Relief Copernicus GLO-30
 == Zone d-merzouga-zagora prête dans work/d-merzouga-zagora
  could not determine extent, layer 'borders' appears to have no features
-
   z14 ok (17472 tuiles au total)
-  noms : 760
-MBTiles: sortie/navifamily-d-merzouga-zagora.mbtiles  118.9 Mo  17472 tuiles
+  noms : 762
+MBTiles: sortie/navifamily-d-merzouga-zagora.mbtiles  115.5 Mo  17472 tuiles
