@@ -1,8 +1,10 @@
+== Téléchargement OSM Maroc
 == Découpe OSM -9.0,30.7,-5.0,32.2
 == Relief Copernicus GLO-30
 == Zone d-haut-atlas prête dans work/d-haut-atlas
- could not determine extent, layer 'borders' appears to have no features
 
+
+ could not determine extent, layer 'borders' appears to have no features
   z14 ok (14823 tuiles au total)
   noms : 2531
-MBTiles: sortie/navifamily-d-haut-atlas.mbtiles  157.6 Mo  14823 tuiles
+MBTiles: sortie/navifamily-d-haut-atlas.mbtiles  150.6 Mo  14823 tuiles
