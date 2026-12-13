@@ -1,4 +1,4 @@
-# v3 noms réglables 2146
+# v4 traits fins (pistes et routes moins épaisses) 1312
 maroc
 sud-sahara
 atlas
