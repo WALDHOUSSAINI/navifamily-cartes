@@ -1,9 +1,8 @@
+== Téléchargement OSM Maroc
 == Découpe OSM -6.5,32.0,-3.5,34.0
 == Relief Copernicus GLO-30
 == Zone d-moyen-atlas prête dans work/d-moyen-atlas
 
-
- could not determine extent, layer 'borders' appears to have no features
   z14 ok (15070 tuiles au total)
-  noms : 577
-MBTiles: sortie/navifamily-d-moyen-atlas.mbtiles  143.7 Mo  15070 tuiles
+  noms : 585
+MBTiles: sortie/navifamily-d-moyen-atlas.mbtiles  138.3 Mo  15070 tuiles
