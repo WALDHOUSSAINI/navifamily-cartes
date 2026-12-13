@@ -79,20 +79,20 @@ def style_xml(zone, variante, trace=None):
     L.append(('frontiere', '<Rule>%s<LineSymbolizer stroke="#7a4f7a" stroke-width="1.4" stroke-dasharray="8,4,2,4" stroke-opacity="0.7"/></Rule>' % zr(5),
               ogr(g, 'borders')))
 
-    # --- routes et pistes ---
+    # --- routes et pistes --- (v4, 13/12/2026 : traits plus fins — les pistes étaient trop épaisses une fois zoomé)
     maj = "[highway]='motorway' or [highway]='trunk' or [highway]='primary' or [highway]='motorway_link' or [highway]='trunk_link' or [highway]='primary_link'"
     sec = "[highway]='secondary' or [highway]='tertiary' or [highway]='secondary_link' or [highway]='tertiary_link'"
     loc = "[highway]='unclassified' or [highway]='residential' or [highway]='service' or [highway]='living_street' or [highway]='road'"
     L.append(('routes_bord', '''
-<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/></Rule>
-<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></Rule>
+<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></Rule>
+<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></Rule>
 ''' % (maj, zr(8), sec, zr(10)), ogr(g, 'roads')))
     L.append(('routes', '''
-<Rule><Filter>[highway]='track'</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="3.4" stroke-opacity="0.75" stroke-linecap="round"/><LineSymbolizer stroke="#5a3a1e" stroke-width="1.9" stroke-dasharray="6,3" stroke-linecap="butt"/></Rule>
-<Rule><Filter>[highway]='path' or [highway]='footway' or [highway]='bridleway' or [highway]='cycleway'</Filter>%s<LineSymbolizer stroke="#5a3a1e" stroke-width="1.2" stroke-dasharray="1.5,2.5"/></Rule>
-<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/><LineSymbolizer stroke="#5c5c5c" stroke-width="2" stroke-linecap="round"/></Rule>
-<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#3a3a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></Rule>
-<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#1c1c1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></Rule>
+<Rule><Filter>[highway]='track'</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.7" stroke-linecap="round"/><LineSymbolizer stroke="#5a3a1e" stroke-width="1.15" stroke-dasharray="5,3" stroke-linecap="butt"/></Rule>
+<Rule><Filter>[highway]='path' or [highway]='footway' or [highway]='bridleway' or [highway]='cycleway'</Filter>%s<LineSymbolizer stroke="#5a3a1e" stroke-width="0.85" stroke-dasharray="1.5,2.5"/></Rule>
+<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="2.7" stroke-linecap="round"/><LineSymbolizer stroke="#5c5c5c" stroke-width="1.45" stroke-linecap="round"/></Rule>
+<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#3a3a3a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></Rule>
+<Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#1c1c1c" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></Rule>
 <Rule><Filter>[railway]='rail'</Filter>%s<LineSymbolizer stroke="#444444" stroke-width="1.6"/><LineSymbolizer stroke="#ffffff" stroke-width="0.9" stroke-dasharray="5,5"/></Rule>
 ''' % (zr(11), zr(13), loc, zr(12), sec, zr(10), maj, zr(8), zr(11)), ogr(g, 'roads')))
 
