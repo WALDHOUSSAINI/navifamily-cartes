@@ -1,3 +1,9 @@
+== Téléchargement OSM Maroc
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 894 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 702 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 722 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 692 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 722 ms: Couldn't connect to server
 == Découpe OSM -17.2,20.7,-1.0,35.95
 == Relief Copernicus GLO-30
 curl: (22) The requested URL returned error: 404
@@ -146,5 +152,8 @@ aperçu apercus/maroc/laayoune_doux_z11.png
   z10 ok (3190 tuiles au total)
   z11 ok (12490 tuiles au total)
   z12 ok (49305 tuiles au total)
-  noms : 13818
-MBTiles: sortie/navifamily-maroc.mbtiles  258.6 Mo  49305 tuiles
+/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+  noms : 13821
+  voies : 9108 tuiles z12, 31.9 Mo ; repères : 96732
+MBTiles: sortie/navifamily-maroc.mbtiles  218.5 Mo  49305 tuiles
