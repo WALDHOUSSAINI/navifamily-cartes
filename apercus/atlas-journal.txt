@@ -1,3 +1,4 @@
+== Téléchargement OSM Maroc
 == Découpe OSM -9.9,29.2,-3.5,34.0
 == Relief Copernicus GLO-30
 curl: (22) The requested URL returned error: 404
@@ -18,5 +19,8 @@ aperçu apercus/atlas/tafraout_doux_z12.png
   z11 ok (1723 tuiles au total)
   z12 ok (6533 tuiles au total)
   z13 ok (25496 tuiles au total)
-  noms : 6656
-MBTiles: sortie/navifamily-atlas.mbtiles  417.8 Mo  25496 tuiles
+/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+  noms : 6664
+  voies : 3957 tuiles z12, 22.1 Mo ; repères : 40044
+MBTiles: sortie/navifamily-atlas.mbtiles  280.9 Mo  25496 tuiles
