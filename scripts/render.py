@@ -50,6 +50,9 @@ def ogr(gpkg, layer):
             '<Parameter name="layer">%s</Parameter></Datasource>' % (gpkg, layer))
 
 
+RZ = int(os.environ.get('ROUTES_ZMAX', '11'))   # v5.4 : au-delà, routes / pistes / oueds dessinés en vecteur par l'appli (traits fins)
+
+
 def style_xml(zone, variante, trace=None):
     g = os.path.abspath(os.path.join(zone, 'zone.gpkg'))
     base = os.path.abspath(os.path.join(zone, 'base_%s.tif' % variante))
@@ -73,7 +76,7 @@ def style_xml(zone, variante, trace=None):
 <Rule><Filter>[waterway]='river' and not ([intermittent]='yes')</Filter>%s<LineSymbolizer stroke="#4f86ad" stroke-width="1.6"/></Rule>
 <Rule><Filter>[waterway]='river' and [intermittent]='yes'</Filter>%s<LineSymbolizer stroke="#6f9dbd" stroke-width="1.3" stroke-dasharray="6,3"/></Rule>
 <Rule><Filter>[waterway]='stream' or [waterway]='wadi' or [waterway]='canal' or [waterway]='ditch'</Filter>%s<LineSymbolizer stroke="#7fa8c6" stroke-width="0.8" stroke-dasharray="4,3"/></Rule>
-''' % (zr(9), zr(9), zr(12)), ogr(g, 'wlines')))
+''' % (zr(9, RZ), zr(9, RZ), zr(12, RZ)), ogr(g, 'wlines')))
 
     # --- frontière ---
     L.append(('frontiere', '<Rule>%s<LineSymbolizer stroke="#7a4f7a" stroke-width="1.4" stroke-dasharray="8,4,2,4" stroke-opacity="0.7"/></Rule>' % zr(5),
@@ -86,7 +89,7 @@ def style_xml(zone, variante, trace=None):
     L.append(('routes_bord', '''
 <Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/></Rule>
 <Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></Rule>
-''' % (maj, zr(8), sec, zr(10)), ogr(g, 'roads')))
+''' % (maj, zr(8, RZ), sec, zr(10, RZ)), ogr(g, 'roads')))
     L.append(('routes', '''
 <Rule><Filter>[highway]='track'</Filter>%s<LineSymbolizer stroke="#ffffff" stroke-width="3.4" stroke-opacity="0.75" stroke-linecap="round"/><LineSymbolizer stroke="#5a3a1e" stroke-width="1.9" stroke-dasharray="6,3" stroke-linecap="butt"/></Rule>
 <Rule><Filter>[highway]='path' or [highway]='footway' or [highway]='bridleway' or [highway]='cycleway'</Filter>%s<LineSymbolizer stroke="#5a3a1e" stroke-width="1.2" stroke-dasharray="1.5,2.5"/></Rule>
@@ -94,7 +97,7 @@ def style_xml(zone, variante, trace=None):
 <Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#3a3a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></Rule>
 <Rule><Filter>%s</Filter>%s<LineSymbolizer stroke="#1c1c1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></Rule>
 <Rule><Filter>[railway]='rail'</Filter>%s<LineSymbolizer stroke="#444444" stroke-width="1.6"/><LineSymbolizer stroke="#ffffff" stroke-width="0.9" stroke-dasharray="5,5"/></Rule>
-''' % (zr(11), zr(13), loc, zr(12), sec, zr(10), maj, zr(8), zr(11)), ogr(g, 'roads')))
+''' % (zr(11, RZ), zr(13, RZ), loc, zr(12, RZ), sec, zr(10, RZ), maj, zr(8, RZ), zr(11, RZ)), ogr(g, 'roads')))
 
     # --- trace exemple (aperçu seulement) ---
     if trace:
@@ -125,7 +128,7 @@ def style_xml(zone, variante, trace=None):
     L.append(('noms_routes', '''
 <Rule><Filter>[ref].match('^[A-Z]{1,3} ?[0-9]{1,4}$') and ([highway]='trunk' or [highway]='primary' or [highway]='secondary' or [highway]='motorway')</Filter>%s
 <ShieldSymbolizer fontset-name="gras" size="9.5" fill="#ffffff" placement="line" spacing="400" minimum-distance="120" file="%s" unlock-image="true">[ref]</ShieldSymbolizer></Rule>
-''' % (zr(10), SHIELD), ogr(g, 'roads')))
+''' % (zr(10, RZ), SHIELD), ogr(g, 'roads')))
 
     L = [x for x in L if x]
     styles = ''.join('<Style name="%s">%s</Style>' % (n, s) for n, s, _ in L)
@@ -237,6 +240,9 @@ def cmd_tiles(zone, variante, zmin, zmax, out, w, s, e, n):
             db.commit()
             print('  z%d ok (%d tuiles au total)' % (z, total), flush=True)
     add_noms(db, zone, w, s, e, n)
+    if os.environ.get('VOIES', '1') == '1':   # v5.4 : voies en vecteur + repères
+        import voies
+        voies.depuis_gpkg(db, os.path.abspath(os.path.join(zone, 'zone.gpkg')), w, s, e, n)
     db.execute('VACUUM')
     db.close()
     print('MBTiles: %s  %.1f Mo  %d tuiles' % (out, os.path.getsize(out) / 1e6, total))
