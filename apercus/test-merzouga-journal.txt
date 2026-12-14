@@ -1,12 +1,9 @@
-== Téléchargement OSM Maroc (Geofabrik)
+== Téléchargement OSM Maroc
 == Découpe OSM -4.45,30.85,-3.8,31.55
 == Relief Copernicus GLO-30
 == Zone test-merzouga prête dans work/test-merzouga
-aperçu apercus/test-merzouga/ensemble_doux_z10.png
 aperçu apercus/test-merzouga/merzouga_doux_z12.png
-aperçu apercus/test-merzouga/merzouga_couleur_z12.png
 aperçu apercus/test-merzouga/detail_doux_z14.png
-aperçu apercus/test-merzouga/detail_couleur_z14.png
   z8 ok (2 tuiles au total)
   z9 ok (6 tuiles au total)
   z10 ok (15 tuiles au total)
@@ -15,4 +12,8 @@ aperçu apercus/test-merzouga/detail_couleur_z14.png
   z13 ok (445 tuiles au total)
   z14 ok (1623 tuiles au total)
   z15 ok (6198 tuiles au total)
-MBTiles: sortie/navifamily-test-merzouga-doux.mbtiles  38.2 Mo  6198 tuiles
+/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+  noms : 28
+  voies : 78 tuiles z12, 0.2 Mo ; repères : 134
+MBTiles: sortie/navifamily-test-merzouga.mbtiles  22.2 Mo  6198 tuiles

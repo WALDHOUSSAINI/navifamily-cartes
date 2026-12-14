@@ -30,6 +30,9 @@ ogr2ogr -update "$G" "$OUT/zone.osm.pbf" "${OPT[@]}" -nln places -sql "SELECT $L
 ogr2ogr -update "$G" "$OUT/zone.osm.pbf" "${OPT[@]}" -nln peaks  -sql "SELECT $LBL, natural, ele FROM points WHERE natural IN ('peak','volcano','saddle')"
 ogr2ogr -update "$G" "$OUT/zone.osm.pbf" "${OPT[@]}" -nln borders -sql "SELECT boundary, admin_level, geometry FROM multipolygons WHERE boundary='administrative' AND admin_level='2'" -nlt MULTIPOLYGON || true
 
+# v5.4 : repères pour les croquis du roadbook (arbres, puits, sources, mosquées, roches, stations…)
+ogr2ogr -update "$G" "$OUT/zone.osm.pbf" "${OPT[@]}" -nln reperes -sql "SELECT natural, man_made, amenity, genus, leaf_type, geometry FROM points WHERE natural IN ('tree','spring','rock','stone') OR man_made IN ('water_well','water_tap','water_tower') OR amenity IN ('place_of_worship','drinking_water','fuel')" || true
+
 # points en GeoJSON (le greffon OGR de Mapnik ne dessine pas les points GPKG)
 for L in places peaks; do rm -f "$OUT/$L.geojson"; ogr2ogr -f GeoJSON "$OUT/$L.geojson" "$G" $L; done
 
