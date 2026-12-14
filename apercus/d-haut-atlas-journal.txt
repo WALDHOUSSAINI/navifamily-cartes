@@ -1,8 +1,13 @@
+== Téléchargement OSM Maroc
 == Découpe OSM -9.0,30.7,-5.0,32.2
 == Relief Copernicus GLO-30
 == Zone d-haut-atlas prête dans work/d-haut-atlas
+
  could not determine extent, layer 'borders' appears to have no features
 
   z14 ok (14823 tuiles au total)
+/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
   noms : 2531
-MBTiles: sortie/navifamily-d-haut-atlas.mbtiles  157.6 Mo  14823 tuiles
+  voies : 987 tuiles z12, 6.9 Mo ; repères : 2699
+MBTiles: sortie/navifamily-d-haut-atlas.mbtiles  102.3 Mo  14823 tuiles
