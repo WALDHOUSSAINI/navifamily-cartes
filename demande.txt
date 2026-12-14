@@ -1,2 +1,10 @@
-# v5.4 essai voies en vecteur
-test-merzouga
+# v5.4 pistes fines (voies en vecteur)
+maroc
+sud-sahara
+atlas
+d-merzouga-zagora
+d-agadir-plage-blanche
+d-laayoune
+d-haut-atlas
+d-moyen-atlas
+d-anti-atlas
