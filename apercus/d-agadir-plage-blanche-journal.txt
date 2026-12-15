@@ -1,15 +1,1 @@
-== Découpe OSM -11.5,28.0,-8.8,30.6
-== Relief Copernicus GLO-30
-curl: (22) The requested URL returned error: 404
-  (pas de dalle Copernicus_DSM_COG_10_N29_00_W012_00_DEM : mer ?)
-curl: (22) The requested URL returned error: 404
-  (pas de dalle Copernicus_DSM_COG_10_N30_00_W012_00_DEM : mer ?)
-curl: (22) The requested URL returned error: 404
-  (pas de dalle Copernicus_DSM_COG_10_N30_00_W011_00_DEM : mer ?)
-== Zone d-agadir-plage-blanche prête dans work/d-agadir-plage-blanche
-  z14 ok (16864 tuiles au total)
-/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
-  warnings.warn(
-  noms : 1925
-  voies : 654 tuiles z12, 3.4 Mo ; repères : 23139
-MBTiles: sortie/navifamily-d-agadir-plage-blanche.mbtiles  63.3 Mo  16864 tuiles
+== Téléchargement OSM Maroc
