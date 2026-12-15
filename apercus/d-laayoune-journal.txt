@@ -1,13 +1,7 @@
-== Téléchargement OSM Maroc
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 909 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 696 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 701 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 723 ms: Couldn't connect to server
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 701 ms: Couldn't connect to server
 == Découpe OSM -14.0,26.9,-11.5,28.3
 == Relief Copernicus GLO-30
 == Zone d-laayoune prête dans work/d-laayoune
-  could not determine extent, layer 'borders' appears to have no featurescould not determine extent, layer 'borders' appears to have no features
+ could not determine extent, layer 'borders' appears to have no features
 
   z14 ok (8395 tuiles au total)
 /usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
