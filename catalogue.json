@@ -14,9 +14,9 @@
    ],
    "zmin": 5,
    "zmax": 12,
-   "taille": 223027200,
+   "taille": 223645696,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-maroc/navifamily-maroc.mbtiles",
-   "date": "2026-12-15T01:10:08Z"
+   "date": "2026-12-15T02:51:45Z"
   },
   {
    "id": "sud-sahara",
@@ -31,9 +31,9 @@
    ],
    "zmin": 8,
    "zmax": 13,
-   "taille": 255328256,
+   "taille": 257110016,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-sud-sahara/navifamily-sud-sahara.mbtiles",
-   "date": "2026-12-15T01:08:17Z"
+   "date": "2026-12-15T02:54:33Z"
   },
   {
    "id": "atlas",
@@ -48,9 +48,9 @@
    ],
    "zmin": 8,
    "zmax": 13,
-   "taille": 283590656,
+   "taille": 283783168,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-atlas/navifamily-atlas.mbtiles",
-   "date": "2026-12-15T01:06:16Z"
+   "date": "2026-12-15T02:49:10Z"
   },
   {
    "id": "d-merzouga-zagora",
@@ -65,9 +65,9 @@
    ],
    "zmin": 14,
    "zmax": 14,
-   "taille": 93265920,
+   "taille": 93278208,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-merzouga-zagora/navifamily-d-merzouga-zagora.mbtiles",
-   "date": "2026-12-15T00:57:00Z"
+   "date": "2026-12-15T02:52:50Z"
   },
   {
    "id": "d-agadir-plage-blanche",
@@ -82,9 +82,9 @@
    ],
    "zmin": 14,
    "zmax": 14,
-   "taille": 63897600,
+   "taille": 63959040,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-agadir-plage-blanche/navifamily-d-agadir-plage-blanche.mbtiles",
-   "date": "2026-12-15T00:55:09Z"
+   "date": "2026-12-15T02:48:57Z"
   },
   {
    "id": "d-laayoune",
@@ -101,7 +101,7 @@
    "zmax": 14,
    "taille": 15097856,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-laayoune/navifamily-d-laayoune.mbtiles",
-   "date": "2026-12-15T02:34:34Z"
+   "date": "2026-12-15T02:39:16Z"
   },
   {
    "id": "d-haut-atlas",
@@ -116,9 +116,9 @@
    ],
    "zmin": 14,
    "zmax": 14,
-   "taille": 102293504,
+   "taille": 102989824,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-haut-atlas/navifamily-d-haut-atlas.mbtiles",
-   "date": "2026-12-15T00:58:01Z"
+   "date": "2026-12-15T02:53:01Z"
   },
   {
    "id": "d-moyen-atlas",
@@ -133,9 +133,9 @@
    ],
    "zmin": 14,
    "zmax": 14,
-   "taille": 101793792,
+   "taille": 101879808,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-moyen-atlas/navifamily-d-moyen-atlas.mbtiles",
-   "date": "2026-12-15T00:56:15Z"
+   "date": "2026-12-15T03:00:32Z"
   },
   {
    "id": "d-anti-atlas",
@@ -150,9 +150,9 @@
    ],
    "zmin": 14,
    "zmax": 14,
-   "taille": 82493440,
+   "taille": 82583552,
    "url": "https://github.com/WALDHOUSSAINI/navifamily-cartes/releases/download/zone-d-anti-atlas/navifamily-d-anti-atlas.mbtiles",
-   "date": "2026-12-15T00:54:50Z"
+   "date": "2026-12-15T02:58:04Z"
   }
  ]
 }
