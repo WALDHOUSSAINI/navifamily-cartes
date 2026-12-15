@@ -1,4 +1,4 @@
-# v6.0 : pistes principales (non revêtues), plage / estran, herbacées, broussailles
+# v6.0 : pistes principales (non revêtues + unclassified sans revêtement), plage / estran, herbacées, broussailles
 maroc
 sud-sahara
 atlas

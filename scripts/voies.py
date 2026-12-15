@@ -39,7 +39,10 @@ def classe_route(hw, rw, tt=None, sf=None):
         return PP if nonrev else MAJ
     if hw in ('secondary', 'tertiary'):
         return PP if nonrev else SEC
-    if hw in ('unclassified', 'residential', 'living_street', 'road'):
+    if hw in ('unclassified', 'road'):
+        # Maroc : une « unclassified » sans revêtement indiqué est presque toujours une piste
+        return LOC if sf in REV else PP
+    if hw in ('residential', 'living_street'):
         return PP if nonrev else LOC
     if hw == 'service':
         return PP if nonrev else SRV
