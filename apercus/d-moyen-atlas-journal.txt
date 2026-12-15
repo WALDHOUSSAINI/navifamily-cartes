@@ -1,7 +1,9 @@
-== Téléchargement OSM Maroc
 == Découpe OSM -6.5,32.0,-3.5,34.0
 == Relief Copernicus GLO-30
 == Zone d-moyen-atlas prête dans work/d-moyen-atlas
+  could not determine extent, layer 'borders' appears to have no featurescould not determine extent, layer 'borders' appears to have no features
+
+ could not determine extent, layer 'borders' appears to have no features
   z14 ok (15070 tuiles au total)
 /usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
