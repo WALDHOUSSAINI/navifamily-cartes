@@ -144,10 +144,3 @@ aperçu apercus/maroc/laayoune_doux_z11.png
   z8 ok (240 tuiles au total)
   z9 ok (840 tuiles au total)
   z10 ok (3190 tuiles au total)
-  z11 ok (12490 tuiles au total)
-  z12 ok (49305 tuiles au total)
-/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
-  warnings.warn(
-  noms : 13821
-  voies : 9108 tuiles z12, 31.9 Mo ; repères : 96732
-MBTiles: sortie/navifamily-maroc.mbtiles  218.5 Mo  49305 tuiles
