@@ -1,4 +1,4 @@
-# v5.8 zones (forêts, palmeraies, zones humides, sable, villages) + villages dans les repères
+# v5.8 zones (forêts, palmeraies, zones humides, sable, villages) + villages — scripts inclus
 maroc
 sud-sahara
 atlas
