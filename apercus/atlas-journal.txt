@@ -20,6 +20,9 @@ aperçu apercus/atlas/tafraout_doux_z12.png
   z13 ok (25496 tuiles au total)
 /usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
+ERROR 1: TopologyException: side location conflict at -1066064.5064484759 3573615.6713128062. This can occur if the input geometry is invalid.
+ERROR 1: TopologyException: side location conflict at -988840.23872604221 3515443.3216311969. This can occur if the input geometry is invalid.
   noms : 6664
-  voies : 3957 tuiles z12, 22.1 Mo ; repères : 40044
-MBTiles: sortie/navifamily-atlas.mbtiles  280.9 Mo  25496 tuiles
+  zones : 23011 morceaux
+  voies : 3957 tuiles z12, 24.1 Mo ; repères : 50244
+MBTiles: sortie/navifamily-atlas.mbtiles  283.6 Mo  25496 tuiles
