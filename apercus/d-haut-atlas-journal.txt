@@ -1,13 +1,11 @@
+== Téléchargement OSM Maroc
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 525 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 427 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 466 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 409 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 412 ms: Couldn't connect to server
 == Découpe OSM -9.0,30.7,-5.0,32.2
 == Relief Copernicus GLO-30
 == Zone d-haut-atlas prête dans work/d-haut-atlas
+ could not determine extent, layer 'borders' appears to have no features
 
-
-
-  z14 ok (14823 tuiles au total)
-/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
-  warnings.warn(
-  noms : 2531
-  zones : 6624 morceaux
-  voies : 987 tuiles z12, 7.4 Mo ; repères : 6087
-MBTiles: sortie/navifamily-d-haut-atlas.mbtiles  103.0 Mo  14823 tuiles
