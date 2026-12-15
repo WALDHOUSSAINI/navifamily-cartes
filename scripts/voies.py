@@ -23,21 +23,30 @@ EXT = 4096                  # résolution dans la tuile
 # classes (lues par l'appli : même numérotation dans app.js)
 MAJ, SEC, LOC, SRV, TRK, PTH, RAIL, RIV, RIVI, STR = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 # v5.8 : zones (contours fermés, découpés proprement par tuile) : forêt, zone humide, palmeraie, sable, village
-ZONES = {'foret': 20, 'humide': 21, 'palmeraie': 22, 'sable': 23, 'village': 24}
+ZONES = {'foret': 20, 'humide': 21, 'palmeraie': 22, 'sable': 23, 'village': 24,
+         'plage': 25, 'herbe': 26, 'brousse': 27}   # v6.0 : plage / estran, herbacées, broussailles
+# v6.0 : 11 = piste principale (route non revêtue, piste grade 1-2) ; 3 = route locale revêtue
+PP = 11
+NONREV = ('unpaved', 'dirt', 'gravel', 'fine_gravel', 'compacted', 'ground', 'earth', 'sand', 'mud', 'pebblestone', 'rock', 'grass', 'salt')
+REV = ('paved', 'asphalt', 'concrete', 'concrete:plates', 'paving_stones', 'sett', 'chipseal')
 
 
-def classe_route(hw, rw):
+def classe_route(hw, rw, tt=None, sf=None):
     hw = (hw or '').replace('_link', '')
+    sf = (sf or '').split(';')[0]
+    nonrev = sf in NONREV
     if hw in ('motorway', 'trunk', 'primary'):
-        return MAJ
+        return PP if nonrev else MAJ
     if hw in ('secondary', 'tertiary'):
-        return SEC
+        return PP if nonrev else SEC
     if hw in ('unclassified', 'residential', 'living_street', 'road'):
-        return LOC
+        return PP if nonrev else LOC
     if hw == 'service':
-        return SRV
+        return PP if nonrev else SRV
     if hw == 'track':
-        return TRK
+        if sf in REV:
+            return LOC
+        return PP if tt in ('grade1', 'grade2') else TRK
     if hw in ('path', 'footway', 'bridleway', 'cycleway'):
         return PTH
     if rw == 'rail':
@@ -192,7 +201,7 @@ def depuis_gpkg(db, gpkg, w, s, e, n):
         for p in parts:
             yield [(p.GetX(i), p.GetY(i)) for i in range(p.GetPointCount())]
 
-    for nom, fn in (('roads', lambda f: classe_route(f.GetField('highway'), f.GetField('railway'))),
+    for nom, fn in (('roads', lambda f: classe_route(f.GetField('highway'), f.GetField('railway'), f.GetField('tracktype'), f.GetField('surface'))),
                     ('wlines', lambda f: classe_eau(f.GetField('waterway'), f.GetField('intermittent')))):
         L = ds.GetLayerByName(nom)
         if L is None:

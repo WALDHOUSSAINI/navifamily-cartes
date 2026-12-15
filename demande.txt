@@ -1,4 +1,4 @@
-# v5.8 zones (forêts, palmeraies, zones humides, sable, villages) + villages — scripts inclus
+# v6.0 : pistes principales (non revêtues), plage / estran, herbacées, broussailles
 maroc
 sud-sahara
 atlas
