@@ -1,13 +1,12 @@
+== Téléchargement OSM Maroc
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 874 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 694 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 703 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 739 ms: Couldn't connect to server
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 737 ms: Couldn't connect to server
 == Découpe OSM -9.9,29.2,-6.5,30.7
 == Relief Copernicus GLO-30
 == Zone d-anti-atlas prête dans work/d-anti-atlas
+  could not determine extent, layer 'borders' appears to have no featurescould not determine extent, layer 'borders' appears to have no features
+
  could not determine extent, layer 'borders' appears to have no features
-  z14 ok (12480 tuiles au total)
-/usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
-  warnings.warn(
-ERROR 1: TopologyException: side location conflict at -988840.23872604221 3515443.3216311969. This can occur if the input geometry is invalid.
-ERROR 1: TopologyException: side location conflict at -1066064.5064484759 3573615.6713128062. This can occur if the input geometry is invalid.
-  noms : 2547
-  zones : 5897 morceaux
-  voies : 783 tuiles z12, 5.1 Mo ; repères : 15493
-MBTiles: sortie/navifamily-d-anti-atlas.mbtiles  82.5 Mo  12480 tuiles
