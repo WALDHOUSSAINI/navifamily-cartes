@@ -1,4 +1,4 @@
-# v5.4 pistes fines (voies en vecteur)
+# v5.8 zones (forêts, palmeraies, zones humides, sable, villages) + villages dans les repères
 maroc
 sud-sahara
 atlas
