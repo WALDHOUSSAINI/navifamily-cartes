@@ -22,6 +22,8 @@ EXT = 4096                  # résolution dans la tuile
 
 # classes (lues par l'appli : même numérotation dans app.js)
 MAJ, SEC, LOC, SRV, TRK, PTH, RAIL, RIV, RIVI, STR = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+# v5.8 : zones (contours fermés, découpés proprement par tuile) : forêt, zone humide, palmeraie, sable, village
+ZONES = {'foret': 20, 'humide': 21, 'palmeraie': 22, 'sable': 23, 'village': 24}
 
 
 def classe_route(hw, rw):
@@ -124,6 +126,15 @@ class Voies:
                 flat += [b[0] - a[0], b[1] - a[1]]
             self.tiles.setdefault(t, []).append(flat)
 
+    def add_ring(self, cls, t, ring):
+        q = quant(t, ring)
+        if len(q) < 4:
+            return
+        flat = [cls, q[0][0], q[0][1]]
+        for a, b in zip(q, q[1:]):
+            flat += [b[0] - a[0], b[1] - a[1]]
+        self.tiles.setdefault(t, []).append(flat)
+
     def rows(self):
         for (x, y), lines in self.tiles.items():
             lines.sort(key=lambda l: l[0])
@@ -193,7 +204,59 @@ def depuis_gpkg(db, gpkg, w, s, e, n):
                 continue
             for pts in lignes(f.GetGeometryRef()):
                 V.add(c, pts)
+    # zones : chaque polygone est coupé sur les tuiles z12 qu'il touche (contours fermés)
+    L = ds.GetLayerByName('zones')
+    nz = 0
+    if L is not None:
+        L.SetSpatialFilterRect(W_ - marge, S_ - marge, E_ + marge, N_ + marge)
+        x0t, y0t, x1t, y1t = V.box
+        for f in L:
+            cls = ZONES.get(f.GetField('kind'))
+            g = f.GetGeometryRef()
+            if not cls or g is None:
+                continue
+            g = g.SimplifyPreserveTopology(8)
+            if g is None or g.IsEmpty() or g.GetArea() < 15000:
+                continue
+            ex = g.GetEnvelope()  # minx, maxx, miny, maxy
+            ta = tile_of(ex[0], ex[3])
+            tb = tile_of(ex[1], ex[2])
+            for tx in range(max(ta[0], x0t), min(tb[0], x1t) + 1):
+                for ty in range(max(ta[1], y0t), min(tb[1], y1t) + 1):
+                    bx0 = -ORIG + tx * TSZ
+                    by1 = ORIG - ty * TSZ
+                    ring = ogr.Geometry(ogr.wkbLinearRing)
+                    for px, py in ((bx0, by1), (bx0 + TSZ, by1), (bx0 + TSZ, by1 - TSZ), (bx0, by1 - TSZ), (bx0, by1)):
+                        ring.AddPoint_2D(px, py)
+                    box = ogr.Geometry(ogr.wkbPolygon)
+                    box.AddGeometry(ring)
+                    try:
+                        part = g.Intersection(box)
+                    except Exception:
+                        continue
+                    if part is None or part.IsEmpty():
+                        continue
+                    polys = [part.GetGeometryRef(i) for i in range(part.GetGeometryCount())] if part.GetGeometryName() in ('MULTIPOLYGON', 'GEOMETRYCOLLECTION') else [part]
+                    for pg in polys:
+                        if pg is None or pg.GetGeometryName() != 'POLYGON' or pg.GetArea() < 5000:
+                            continue
+                        r = pg.GetGeometryRef(0)
+                        V.add_ring(cls, (tx, ty), [(r.GetX(i), r.GetY(i)) for i in range(r.GetPointCount())])
+                        nz += 1
+    print('  zones : %d morceaux' % nz, flush=True)
     rep = []
+    L = ds.GetLayerByName('places')   # v5.8 : villages, hameaux, villes (repères « village »)
+    if L is not None:
+        for f in L:
+            if f.GetField('place') not in ('village', 'hamlet', 'town', 'city', 'locality'):
+                continue
+            g = f.GetGeometryRef()
+            if g is None:
+                continue
+            lon = g.GetX() * 180.0 / ORIG
+            lat = math.degrees(2 * math.atan(math.exp(g.GetY() / R)) - math.pi / 2)
+            if w <= lon <= e and s <= lat <= n:
+                rep.append((round(lat, 6), round(lon, 6), 'village'))
     L = ds.GetLayerByName('reperes')
     if L is not None:
         for f in L:
