@@ -1,13 +1,10 @@
-== Téléchargement OSM Maroc
 == Découpe OSM -14.0,26.9,-11.5,28.3
 == Relief Copernicus GLO-30
 == Zone d-laayoune prête dans work/d-laayoune
 
-
- could not determine extent, layer 'borders' appears to have no features
   z14 ok (8395 tuiles au total)
 /usr/lib/python3/dist-packages/osgeo/ogr.py:593: FutureWarning: Neither ogr.UseExceptions() nor ogr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
   noms : 14
   voies : 310 tuiles z12, 0.2 Mo ; repères : 72
-MBTiles: sortie/navifamily-d-laayoune.mbtiles  15.1 Mo  8395 tuiles
+MBTiles: sortie/navifamily-d-laayoune.mbtiles  15.0 Mo  8395 tuiles
