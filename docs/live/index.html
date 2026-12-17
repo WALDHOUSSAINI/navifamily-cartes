@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>NaviFamily Live</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#eef0f3;color:#1d2330}
+#top{position:fixed;left:0;right:0;top:0;height:58px;background:#3a4357;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:1000}
+#top .lg{width:38px;height:38px;border-radius:50%;background:#ff6a00;display:flex;align-items:center;justify-content:center;font:900 15px Arial;color:#fff;flex:none}
+#top .tt{flex:1;min-width:0}#top b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#top small{font-size:12px;opacity:.85}
+#map{position:fixed;left:0;right:0;top:58px;bottom:0}
+#live{position:fixed;left:54px;top:68px;z-index:900;background:#fff;border-radius:10px;padding:6px 10px;font:800 15px Arial;color:#e65c00;box-shadow:0 2px 8px #0003;display:flex;align-items:center;gap:7px}
+#live i{width:14px;height:14px;border-radius:50%;background:#ff6a00;box-shadow:0 0 0 4px #ffd2b3;animation:pl 1.6s infinite}@keyframes pl{50%{box-shadow:0 0 0 7px #ffd2b300}}
+#live.off{color:#777}#live.off i{background:#999;box-shadow:none;animation:none}
+#card{position:fixed;left:8px;right:8px;bottom:8px;z-index:950;background:#fff;border-radius:14px;box-shadow:0 4px 18px #0004;display:none;overflow:hidden;max-width:560px;margin:auto}
+#card .h{display:flex;align-items:center;gap:12px;padding:12px;background:#f1f3f7}
+#card .av{width:54px;height:54px;border-radius:50%;background:#e8defa;display:flex;align-items:center;justify-content:center;font:900 18px Arial;color:#5b2bb5;flex:none}
+#card .nm{flex:1;min-width:0}#card .nm b{font-size:19px;display:block}#card .nm small{color:#667;font-size:14px}
+#card .st{font-size:26px;cursor:pointer;color:#bbb;background:none;border:0}#card .st.on{color:#f5b301}
+#card .x{font-size:22px;border:0;background:none;color:#555;cursor:pointer}
+#card .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;padding:12px 8px;text-align:center;gap:4px;align-items:center}
+#card .g div{font-size:16px}#card .g em{display:block;font-style:normal;font-size:20px}
+#card .co{font:700 15px Arial;cursor:pointer}#card .co u{font-size:12px;color:#1d6fd6;text-decoration:none;display:block}
+#card .pb{height:8px;background:#e3e6ec}#card .pb i{display:block;height:100%;background:#ff6a00}
+#card .bt{display:flex;gap:6px;padding:0 10px 10px}#card .bt button{flex:1;padding:9px;border:2px solid #3a4357;border-radius:9px;background:#fff;font:800 14px Arial;cursor:pointer}
+#lstB{position:fixed;right:10px;top:68px;z-index:900;background:#3a4357;color:#fff;border:0;border-radius:10px;padding:9px 12px;font:800 15px Arial;cursor:pointer;box-shadow:0 2px 8px #0003}
+#lst{position:fixed;right:0;top:58px;bottom:0;width:min(360px,92vw);z-index:980;background:#fff;box-shadow:-4px 0 18px #0003;display:none;overflow:auto}
+#lst h3{margin:0;padding:12px;background:#f1f3f7;font-size:16px;display:flex;justify-content:space-between;align-items:center}#lst h3 button{border:0;background:none;font-size:20px;cursor:pointer}
+.row{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid #eee;cursor:pointer}.row:hover{background:#f7f8fb}
+.row .rk{width:26px;font:900 15px Arial;color:#888;text-align:right}.row .bb{min-width:42px;padding:3px 6px;border-radius:7px;background:#6c3cc9;color:#fff;font:900 14px Arial;text-align:center}
+.row .bb.fav{background:#e0a800}.row .bb.ab{background:#999}.row .bb.fin{background:#1e9e4a}
+.row .nn{flex:1;min-width:0;font-size:15px}.row .nn small{display:block;color:#778;font-size:12px}.row .kk{font:800 15px Arial;text-align:right}
+.row .pp{height:4px;background:#e3e6ec;border-radius:2px;margin-top:3px}.row .pp i{display:block;height:100%;background:#ff6a00;border-radius:2px}
+.mk{display:flex;align-items:center;justify-content:center;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 5px #0006}
+.mk span{transform:rotate(45deg);font:900 12px Arial;color:#fff}
+.mk.fav{background:#e0a800!important}.mk.ab{background:#9a9a9a!important}.mk.fin{background:#1e9e4a!important}
+#msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2000;background:#fff;padding:18px 22px;border-radius:12px;box-shadow:0 4px 18px #0004;font-size:17px;text-align:center;display:none;max-width:90vw}
+#qrB{background:#fff2;color:#fff;border:1px solid #fff6;border-radius:9px;padding:7px 9px;font:800 13px Arial;cursor:pointer;flex:none}
+#qr{position:fixed;inset:0;background:#000a;z-index:3000;display:none;align-items:center;justify-content:center}#qr .in{background:#fff;border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}#qr .in button{padding:10px 16px;font:800 15px Arial;border:2px solid #3a4357;border-radius:9px;background:#fff;cursor:pointer;width:100%}
+#foot{position:fixed;left:10px;bottom:6px;z-index:800;font-size:11px;color:#556;background:#fffc;padding:2px 6px;border-radius:5px}
+</style></head><body>
+<div id="top"><div class="lg">NF</div><div class="tt"><b id="evN">NaviFamily Live</b><small id="evS">Chargement…</small></div><button id="qrB" title="QR code / partager">📱 QR</button></div>
+<div id="qr"><div class="in"><b>Scanner pour suivre la course</b><div id="qrI"></div><button id="qrS">🔗 Partager le lien</button><button id="qrX">Fermer</button></div></div>
+<div id="map"></div>
+<div id="live"><i></i><span id="liveT">EN DIRECT</span></div>
+<button id="lstB">☰ Classement</button>
+<div id="lst"><h3><span id="lstH">Classement</span><button id="lstX">✕</button></h3><div id="rows"></div></div>
+<div id="card"></div>
+<div id="msg"></div>
+<div id="foot">Positions diffusées en différé · NaviFamily</div>
+<script>
+(() => {
+const DB = 'https://navifamily-suivi-default-rtdb.europe-west1.firebasedatabase.app';
+const $ = (i) => document.getElementById(i);
+const pid = (new URLSearchParams(location.search).get('e') || '').replace(/[^A-Za-z0-9]/g, '');
+const msg = (t) => { const m = $('msg'); m.textContent = t; m.style.display = t ? 'block' : 'none'; };
+if (!pid) { msg('Lien incomplet : il manque le code de l\'événement.'); return; }
+let FAV = {}; try { FAV = JSON.parse(localStorage.getItem('nfl_fav_' + pid) || '{}'); } catch (e) { /* */ }
+const saveFav = () => { try { localStorage.setItem('nfl_fav_' + pid, JSON.stringify(FAV)); } catch (e) { /* */ } };
+const map = L.map('map', { zoomControl: true }).setView([29.5, -9], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
+let M = null, G = null, R = {}, trackL = null, trailL = null, sel = null, fitted = false, total = 0;
+const mk = {};
+const get = async (p) => { const r = await fetch(DB + '/pub/' + pid + '/' + p + '.json', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+const hms = (t) => { const d = new Date(t); return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' }) + ', ' + d.toLocaleTimeString('fr-FR'); };
+const dms = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = (a - d) * 60; return d + '° ' + m.toFixed(4) + '′ ' + (v >= 0 ? p : n); };
+const stOf = (r) => r.st === 'ab' ? 'ab' : r.st === 'fin' ? 'fin' : '';
+const kmTxt = (r) => r.km != null ? r.km.toFixed(1) + ' km' : '–';
+function color(k) { return FAV[k] ? '#e0a800' : '#6c3cc9'; }
+function icon(k, r) { const s = stOf(r), f = FAV[k] ? ' fav' : ''; return L.divIcon({ className: '', html: `<div class="mk ${s}${f}" style="width:36px;height:36px;background:${color(k)}"><span>${(r.b || '?').toString().replace(/[<>&"]/g, '')}</span></div>`, iconSize: [36, 36], iconAnchor: [4, 34] }); }
+function order() { return Object.entries(R).filter(([, r]) => r && r.la != null).sort((a, b) => (stOf(a[1]) === 'ab') - (stOf(b[1]) === 'ab') || (!!FAV[b[0]]) - (!!FAV[a[0]]) || (b[1].km || 0) - (a[1].km || 0)); }
+function drawRows() {
+  const box = $('rows'); box.textContent = '';
+  const list = order(); $('lstH').textContent = 'Classement · ' + list.length + ' concurrents';
+  list.forEach(([k, r], i) => {
+    const d = document.createElement('div'); d.className = 'row';
+    const s = stOf(r), pc = total && r.km != null ? Math.min(100, r.km / total * 100) : 0;
+    d.innerHTML = `<div class="rk"></div><div class="bb ${s} ${FAV[k] ? 'fav' : ''}"></div><div class="nn"><span class="n"></span><small></small><div class="pp"><i style="width:${pc.toFixed(0)}%"></i></div></div><div class="kk"></div>`;
+    d.querySelector('.rk').textContent = s === 'ab' ? '–' : (i + 1);
+    d.querySelector('.bb').textContent = (FAV[k] ? '★ ' : '') + (r.b || '?');
+    d.querySelector('.n').textContent = r.n || '';
+    d.querySelector('small').textContent = s === 'ab' ? 'Abandon' : s === 'fin' ? '🏁 Arrivé' : (r.v != null ? r.v + ' km/h' : '');
+    d.querySelector('.kk').textContent = kmTxt(r);
+    d.onclick = () => { $('lst').style.display = 'none'; pick(k, true); };
+    box.appendChild(d);
+  });
+}
+function drawMarkers() {
+  Object.keys(mk).forEach((k) => { if (!R[k] || R[k].la == null) { map.removeLayer(mk[k]); delete mk[k]; } });
+  Object.entries(R).forEach(([k, r]) => { if (!r || r.la == null) return;
+    if (!mk[k]) { mk[k] = L.marker([r.la, r.lo], { icon: icon(k, r), zIndexOffset: FAV[k] ? 1000 : 0 }).addTo(map); mk[k].on('click', () => pick(k)); }
+    else { mk[k].setLatLng([r.la, r.lo]); mk[k].setIcon(icon(k, r)); mk[k].setZIndexOffset(FAV[k] ? 1000 : 0); } });
+}
+function pick(k, fly) {
+  sel = k; const r = R[k]; if (!r) return; const c = $('card');
+  const s = stOf(r), pc = total && r.km != null ? Math.min(100, r.km / total * 100) : 0;
+  c.innerHTML = `<div class="h"><div class="av"></div><div class="nm"><b></b><small></small></div><button class="st ${FAV[k] ? 'on' : ''}" title="Favori">★</button><button class="x">✕</button></div>
+  <div class="g"><div class="co" title="Copier les coordonnées"><span></span><u>📋 copier</u></div><div><em>⛰</em><span class="al"></span></div><div><em>🛣</em><span class="km"></span></div><div><em>⏱</em><span class="v"></span></div></div>
+  <div class="pb"><i style="width:${pc.toFixed(0)}%"></i></div><div class="bt"><button class="tr">〰 Voir sa trace</button><button class="ct">🎯 Centrer</button></div>`;
+  c.querySelector('.av').textContent = r.b || '?';
+  c.querySelector('.nm b').textContent = (r.b ? r.b + ' - ' : '') + (r.n || '');
+  c.querySelector('.nm small').textContent = (s === 'ab' ? 'ABANDON · ' : s === 'fin' ? '🏁 ARRIVÉ · ' : '') + hms(r.t) + (total ? ' · ' + pc.toFixed(0) + ' % de l\'étape' : '');
+  c.querySelector('.co span').innerHTML = dms(r.la, 'N', 'S') + '<br>' + dms(r.lo, 'E', 'W');
+  c.querySelector('.al').textContent = r.al != null ? Math.round(r.al) + ' m' : '–';
+  c.querySelector('.km').textContent = kmTxt(r);
+  c.querySelector('.v').textContent = r.v != null ? r.v + ' km/h' : '–';
+  c.querySelector('.co').onclick = () => { const t = r.la.toFixed(6) + ', ' + r.lo.toFixed(6); try { navigator.clipboard.writeText(t); c.querySelector('.co u').textContent = '✔ copié'; } catch (e) { prompt('Coordonnées', t); } };
+  c.querySelector('.st').onclick = () => { if (FAV[k]) delete FAV[k]; else FAV[k] = 1; saveFav(); pick(k); drawMarkers(); drawRows(); };
+  c.querySelector('.x').onclick = () => { c.style.display = 'none'; sel = null; if (trailL) { map.removeLayer(trailL); trailL = null; } };
+  c.querySelector('.tr').onclick = () => { if (trailL) { map.removeLayer(trailL); trailL = null; return; } if (r.h && r.h.length > 1) { trailL = L.polyline(r.h.concat([[r.la, r.lo]]), { color: '#6c3cc9', weight: 5, opacity: .85 }).addTo(map); map.fitBounds(trailL.getBounds(), { padding: [40, 40] }); } };
+  c.querySelector('.ct').onclick = () => map.setView([r.la, r.lo], Math.max(map.getZoom(), 13));
+  c.style.display = 'block'; if (fly) map.setView([r.la, r.lo], Math.max(map.getZoom(), 12));
+}
+async function loadTrack() {
+  try { const g = await get('g'); if (!g || !g.p || g.v === (G && G.v)) return; G = g;
+    if (trackL) map.removeLayer(trackL);
+    const p = g.p; total = g.km || 0;
+    trackL = L.layerGroup([L.polyline(p, { color: '#000', weight: 8, opacity: .3 }), L.polyline(p, { color: '#ff6a00', weight: 4 })]).addTo(map);
+    L.marker(p[0], { icon: L.divIcon({ className: '', html: '<div style="font-size:26px">🟢</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(trackL);
+    L.marker(p[p.length - 1], { icon: L.divIcon({ className: '', html: '<div style="font-size:28px">🏁</div>', iconSize: [28, 28], iconAnchor: [4, 26] }) }).addTo(trackL);
+    if (!fitted) { map.fitBounds(L.polyline(p).getBounds(), { padding: [30, 30] }); fitted = true; }
+  } catch (e) { /* */ }
+}
+async function tick() {
+  try {
+    M = await get('m');
+    if (!M) { msg('Aucune diffusion pour ce lien. Vérifie le lien avec l\'organisateur.'); return; }
+    msg('');
+    $('evN').textContent = M.n || 'Événement';
+    $('evS').textContent = (M.sn ? M.sn + ' · ' : '') + 'différé de ' + (M.d || 10) + ' min · mis à jour ' + (M.upd ? new Date(M.upd).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '–');
+    document.title = (M.n || 'NaviFamily') + ' · Live';
+    const on = M.on && M.upd && Date.now() - M.upd < 10 * 60000;
+    $('live').className = on ? '' : 'off'; $('liveT').textContent = on ? 'EN DIRECT' : (M.on ? 'EN PAUSE' : 'TERMINÉ');
+    await loadTrack();
+    R = (await get('r')) || {};
+    if (!fitted) { const ll = Object.values(R).filter((r) => r && r.la != null).map((r) => [r.la, r.lo]); if (ll.length) { map.fitBounds(L.latLngBounds(ll), { padding: [40, 40], maxZoom: 12 }); fitted = true; } }
+    drawMarkers(); if ($('lst').style.display === 'block') drawRows(); if (sel && R[sel] && $('card').style.display === 'block') pick(sel);
+  } catch (e) { $('evS').textContent = '⚠ pas de réseau — nouvel essai dans 30 s'; }
+}
+$('lstB').onclick = () => { const l = $('lst'); if (l.style.display === 'block') { l.style.display = 'none'; return; } drawRows(); l.style.display = 'block'; };
+$('lstX').onclick = () => { $('lst').style.display = 'none'; };
+$('qrB').onclick = () => { $('qr').style.display = 'flex'; const go = () => { $('qrI').textContent = ''; new QRCode($('qrI'), { text: location.href, width: 240, height: 240 }); };
+  if (window.QRCode) go(); else { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = go; sc.onerror = () => { $('qrI').textContent = location.href; }; document.head.appendChild(sc); } };
+$('qrX').onclick = () => { $('qr').style.display = 'none'; };
+$('qrS').onclick = async () => { const t = document.title, u = location.href; if (navigator.share) { try { await navigator.share({ title: t, url: u }); } catch (e) { /* */ } } else { try { await navigator.clipboard.writeText(u); $('qrS').textContent = '✔ Lien copié'; } catch (e) { prompt('Lien', u); } } };
+tick(); setInterval(tick, 30000);
+})();
+</script>
+</body></html>
